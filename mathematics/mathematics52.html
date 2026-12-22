@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อสอบออนไลน์ คณิตศาสตร์ ป.5 เล่ม 2 (สสวท.)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun & Kanit สำหรับภาษาไทยที่อ่านง่ายและเหมาะกับนักเรียน ป.5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+            display: ['Kanit', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f0f7ff;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Kanit', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    .pulse-warning {
+      animation: pulse-red 1.5s infinite;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+  <!-- Header Bar -->
+  <header class="bg-white border-b border-blue-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <!-- Math Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg text-slate-800 leading-tight">
+            ข้อสอบคณิตศาสตร์ ป.5 เล่ม 2
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">หลักสูตรแกนกลางฯ (สสวท.) • ครบทั้ง 5 บทเรียน</p>
+        </div>
+      </div>
+
+      <!-- Timer & Student Info (shown during exam) -->
+      <div id="header-exam-info" class="hidden items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span id="display-student-name" class="text-sm font-medium text-slate-700 max-w-[140px] truncate">นักเรียน</span>
+        </div>
+
+        <div id="timer-badge" class="flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200 px-3.5 py-1.5 rounded-full font-display font-semibold text-sm sm:text-base shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-text">40:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="start-screen" class="max-w-3xl mx-auto fade-in">
+      <div class="bg-white rounded-3xl shadow-xl shadow-blue-100/60 border border-blue-100 overflow-hidden">
+        <!-- Banner -->
+        <div class="bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 px-6 sm:px-10 py-8 sm:py-10 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+          <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-indigo-300/20 rounded-full blur-lg"></div>
+          <div class="relative z-10">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full mb-3">
+              แบบทดสอบออนไลน์เสมือนจริง
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">
+              วิชาคณิตศาสตร์ ชั้นประถมศึกษาปีที่ 5 เล่ม 2
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+              ครอบคลุมเนื้อหาตามแบบเรียน สสวท. ทั้ง 5 บทเรียน (บทที่ 4 – บทที่ 8) พร้อมภาพประกอบเรขาคณิต ระบบจับเวลา และตรวจเฉลยพร้อมวิธีคิดละเอียดทุกข้อ
+            </p>
+          </div>
+        </div>
+
+        <!-- Form Body -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <!-- Student Name -->
+          <div>
+            <label for="student-name" class="block font-display font-medium text-slate-700 mb-2">
+              ชื่อ - นามสกุล หรือชื่อเล่นนักเรียน <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              placeholder="เช่น ด.ช. รักเรียน ขยันยิ่ง หรือ น้องภูมิ"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition text-base"
+            />
+            <p id="name-error" class="text-red-500 text-xs mt-1.5 hidden">กรุณากรอกชื่อนักเรียนก่อนเริ่มทำข้อสอบครับ</p>
+          </div>
+
+          <!-- Mode Selection -->
+          <div>
+            <label class="block font-display font-medium text-slate-700 mb-3">
+              เลือกรูปแบบการทำข้อสอบ
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="mode-all-btn"
+                onclick="selectMode('all')"
+                class="flex items-start gap-3 p-4 rounded-2xl border-2 border-blue-500 bg-blue-50/70 text-left transition cursor-pointer"
+              >
+                <div class="w-5 h-5 mt-0.5 rounded-full border-2 border-blue-600 flex items-center justify-center shrink-0">
+                  <div id="mode-all-dot" class="w-2.5 h-2.5 rounded-full bg-blue-600"></div>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-blue-900">ทำครบทุกบท (20 ข้อ)</div>
+                  <div class="text-xs text-blue-700/80 mt-0.5">บทละ 4 ข้อ • เวลา 40 นาที</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                id="mode-chapter-btn"
+                onclick="selectMode('chapter')"
+                class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition cursor-pointer"
+              >
+                <div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0">
+                  <div id="mode-chapter-dot" class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-slate-800">เลือกทำเฉพาะบท</div>
+                  <div class="text-xs text-slate-500 mt-0.5">บทละ 4 ข้อ • เวลา 8 นาที/บท</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chapter Checklist (Visible when mode = 'chapter') -->
+          <div id="chapter-selection-box" class="hidden bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200">
+            <p class="text-sm font-display font-medium text-slate-700 mb-3">ติ๊กเลือกบทเรียนที่ต้องการสอบ (เลือกได้มากกว่า 1 บท):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="chapter-checkboxes">
+              <!-- Populated by JS -->
+            </div>
+            <p id="chapter-error" class="text-red-500 text-xs mt-2 hidden">กรุณาเลือกอย่างน้อย 1 บทเรียนครับ</p>
+          </div>
+
+          <!-- Summary Pills -->
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+              <div class="text-xs text-slate-500">จำนวนข้อ</div>
+              <div id="summary-q-count" class="font-display font-bold text-lg text-slate-800">20 ข้อ</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+              <div class="text-xs text-slate-500">เวลาที่ใช้</div>
+              <div id="summary-time" class="font-display font-bold text-lg text-slate-800">40 นาที</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+              <div class="text-xs text-slate-500">รูปแบบ</div>
+              <div class="font-display font-bold text-lg text-slate-800">ปรนัย 4 ตัวเลือก</div>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button
+            type="button"
+            onclick="startExam()"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-display font-semibold text-lg shadow-lg shadow-blue-200 hover:shadow-xl transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>เริ่มทำข้อสอบ</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM SCREEN ==================== -->
+    <section id="exam-screen" class="hidden fade-in">
+      <!-- Progress Bar Top -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 mb-6">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span class="font-display font-medium text-slate-700">
+            ความคืบหน้า: ตอบแล้ว <span id="progress-answered" class="text-blue-600 font-bold">0</span> / <span id="progress-total">20</span> ข้อ
+          </span>
+          <span id="progress-percent" class="font-display font-semibold text-blue-600">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card (Main Area) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-3xl shadow-md shadow-blue-100/40 border border-blue-100 p-5 sm:p-8">
+            <!-- Chapter Badge & Question Number -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+              <span id="q-chapter-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-display font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                บทที่ 4 บัญญัติไตรยางศ์
+              </span>
+              <span class="font-display text-sm text-slate-500">
+                ข้อที่ <span id="q-current-num" class="text-slate-800 font-bold text-base">1</span> จาก <span id="q-total-num">20</span>
+              </span>
+            </div>
+
+            <!-- Question Text -->
+            <div id="q-text" class="text-lg sm:text-xl font-medium text-slate-800 leading-relaxed mb-5">
+              <!-- Question text injected here -->
+            </div>
+
+            <!-- SVG Illustration Container (If any) -->
+            <div id="q-svg-container" class="hidden mb-6 flex justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <!-- SVG injected here -->
+            </div>
+
+            <!-- Options Grid -->
+            <div id="q-options" class="grid grid-cols-1 gap-3">
+              <!-- Options injected here -->
+            </div>
+
+            <!-- Navigation Buttons Bottom -->
+            <div class="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-100">
+              <button
+                type="button"
+                id="btn-prev"
+                onclick="prevQuestion()"
+                class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-display font-medium flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>ข้อก่อนหน้า</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-next"
+                onclick="nextQuestion()"
+                class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-display font-medium flex items-center gap-2 shadow-sm transition cursor-pointer"
+              >
+                <span>ข้อถัดไป</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                id="btn-submit-inline"
+                onclick="openConfirmSubmitModal()"
+                class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold flex items-center gap-2 shadow-md transition cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>ส่งข้อสอบ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-3xl shadow-md shadow-blue-100/40 border border-blue-100 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-semibold text-slate-800">แผงนำทางข้อสอบ</h3>
+              <span class="text-xs text-slate-500">คลิกเพื่อข้ามข้อ</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>
+                <span>ข้อปัจจุบัน</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-400 inline-block"></span>
+                <span>ตอบแล้ว</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                <span>ยังไม่ตอบ</span>
+              </div>
+            </div>
+
+            <!-- Navigator Grid -->
+            <div id="navigator-grid" class="grid grid-cols-5 gap-2 mb-5">
+              <!-- Number buttons injected here -->
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="button"
+              onclick="openConfirmSubmitModal()"
+              class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold shadow-sm hover:shadow transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>ส่งข้อสอบเพื่อตรวจคำตอบ</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULT SCREEN ==================== -->
+    <section id="result-screen" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+      <!-- Summary Score Card -->
+      <div class="bg-white rounded-3xl shadow-xl shadow-blue-100/50 border border-blue-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 px-6 sm:px-10 py-8 text-white text-center relative">
+          <p class="text-blue-100 text-sm mb-1">ผลการทำข้อสอบของ</p>
+          <h2 id="res-student-name" class="font-display text-2xl sm:text-3xl font-bold mb-4">นักเรียน</h2>
+
+          <div class="inline-flex flex-col items-center justify-center w-36 h-36 rounded-full bg-white/15 backdrop-blur-md border-4 border-white/40 shadow-inner mb-3">
+            <span class="text-xs uppercase tracking-wider text-blue-100">คะแนนรวม</span>
+            <span id="res-score-text" class="font-display text-4xl font-bold">0 / 20</span>
+            <span id="res-percent-text" class="text-sm font-medium text-yellow-200">0%</span>
+          </div>
+
+          <div id="res-feedback-msg" class="font-display text-lg font-medium text-white mt-2">
+            ยอดเยี่ยมมากครับ!
+          </div>
+        </div>
+
+        <!-- Score Breakdown Stats -->
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3.5 text-center">
+              <div class="text-xs text-emerald-700 font-medium">ตอบถูก</div>
+              <div id="res-correct-count" class="font-display text-2xl font-bold text-emerald-700">0 ข้อ</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3.5 text-center">
+              <div class="text-xs text-rose-700 font-medium">ตอบผิด</div>
+              <div id="res-wrong-count" class="font-display text-2xl font-bold text-rose-700">0 ข้อ</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+              <div class="text-xs text-slate-600 font-medium">ไม่ได้ตอบ</div>
+              <div id="res-unanswered-count" class="font-display text-2xl font-bold text-slate-700">0 ข้อ</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-3.5 text-center">
+              <div class="text-xs text-blue-700 font-medium">เวลาที่ใช้</div>
+              <div id="res-time-used" class="font-display text-2xl font-bold text-blue-700">00:00</div>
+            </div>
+          </div>
+
+          <!-- Chapter Breakdown -->
+          <h3 class="font-display font-bold text-lg text-slate-800 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            คะแนนแยกตามบทเรียน
+          </h3>
+          <div id="chapter-breakdown-list" class="space-y-3 mb-8">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              type="button"
+              onclick="retakeExam()"
+              class="px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-semibold shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>ทำข้อสอบใหม่</span>
+            </button>
+            <button
+              type="button"
+              onclick="scrollToSolutions()"
+              class="px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-display font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              <span>ดูเฉลยและวิธีคิดละเอียด</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Solutions Section -->
+      <div id="solutions-section" class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-display font-bold text-xl text-slate-800">เฉลยและวิธีคิดละเอียด</h3>
+          <div class="flex gap-2">
+            <button onclick="filterSolutions('all')" id="filter-all" class="px-3 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white cursor-pointer">ทั้งหมด</button>
+            <button onclick="filterSolutions('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-600 cursor-pointer">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
+        <div id="solutions-list" class="space-y-4">
+          <!-- Detailed solution cards injected here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirm Submit Modal (No alert/confirm!) -->
+  <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-xl text-center text-slate-800 mb-2">ยืนยันการส่งข้อสอบ?</h3>
+      <p id="submit-modal-message" class="text-center text-slate-600 text-sm mb-6 leading-relaxed">
+        คุณต้องการส่งข้อสอบตอนนี้เลยหรือไม่?
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onclick="closeConfirmSubmitModal()"
+          class="py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-display font-medium cursor-pointer"
+        >
+          กลับไปตรวจทาน
+        </button>
+        <button
+          type="button"
+          onclick="submitExam()"
+          class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold shadow-sm cursor-pointer"
+        >
+          ยืนยันส่งข้อสอบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time's Up Modal -->
+  <div id="timeout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-xl text-slate-800 mb-2">หมดเวลาทำข้อสอบแล้วครับ</h3>
+      <p class="text-slate-600 text-sm mb-5">ระบบกำลังตรวจคำตอบและสรุปคะแนนให้คุณอัตโนมัติ</p>
+      <button
+        type="button"
+        onclick="closeTimeoutModalAndSubmit()"
+        class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-display font-semibold cursor-pointer"
+      >
+        ดูผลคะแนน
+      </button>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-400">
+    ข้อสอบออนไลน์วิชาคณิตศาสตร์ ชั้น ป.5 เล่ม 2 (หลักสูตร สสวท.) • ออกแบบเพื่อการเรียนรู้ของนักเรียน
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // รายชื่อบทเรียนทั้ง 5 บท
+    const CHAPTERS = [
+      { id: 4, name: 'บทที่ 4 บัญญัติไตรยางศ์', shortName: 'บทที่ 4 บัญญัติไตรยางศ์', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+      { id: 5, name: 'บทที่ 5 ร้อยละ', shortName: 'บทที่ 5 ร้อยละ', color: 'bg-violet-50 text-violet-700 border-violet-200' },
+      { id: 6, name: 'บทที่ 6 เส้นขนาน', shortName: 'บทที่ 6 เส้นขนาน', color: 'bg-amber-50 text-amber-700 border-amber-200' },
+      { id: 7, name: 'บทที่ 7 รูปสี่เหลี่ยม', shortName: 'บทที่ 7 รูปสี่เหลี่ยม', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      { id: 8, name: 'บทที่ 8 ปริมาตรและความจุของทรงสี่เหลี่ยมมุมฉาก', shortName: 'บทที่ 8 ปริมาตรและความจุ', color: 'bg-rose-50 text-rose-700 border-rose-200' }
+    ];
+
+    const THAI_CHOICE_LABELS = ['ก', 'ข', 'ค', 'ง'];
+
+    // คลังข้อสอบทั้งหมด 20 ข้อ (บทละ 4 ข้อ) พร้อมภาพประกอบ SVG และเฉลยละเอียด
+    const ALL_QUESTIONS = [
+      // ==================== บทที่ 4 บัญญัติไตรยางศ์ ====================
+      {
+        id: 1,
+        chapterId: 4,
+        question: 'ดินสอ 6 แท่ง ราคา 48 บาท ถ้าใบบัวซื้อดินสอ 10 แท่ง จะต้องจ่ายเงินกี่บาท',
+        options: ['70 บาท', '75 บาท', '80 บาท', '84 บาท'],
+        answer: 2,
+        explanation: 'ใช้บัญญัติไตรยางศ์:\n• ดินสอ 6 แท่ง ราคา 48 บาท\n• ดินสอ 1 แท่ง ราคา 48 ÷ 6 = 8 บาท\n• ดังนั้น ดินสอ 10 แท่ง ราคา 10 × 8 = 80 บาท'
+      },
+      {
+        id: 2,
+        chapterId: 4,
+        question: 'น้ำผลไม้ 4 กล่อง บรรจุได้ทั้งหมด 1,000 มิลลิลิตร ถ้าน้ำผลไม้ 7 กล่อง จะบรรจุได้ทั้งหมดกี่มิลลิลิตร',
+        options: ['1,500 มิลลิลิตร', '1,750 มิลลิลิตร', '1,800 มิลลิลิตร', '2,000 มิลลิลิตร'],
+        answer: 1,
+        explanation: 'ใช้บัญญัติไตรยางศ์:\n• น้ำผลไม้ 4 กล่อง บรรจุ 1,000 มิลลิลิตร\n• น้ำผลไม้ 1 กล่อง บรรจุ 1,000 ÷ 4 = 250 มิลลิลิตร\n• ดังนั้น น้ำผลไม้ 7 กล่อง บรรจุ 7 × 250 = 1,750 มิลลิลิตร'
+      },
+      {
+        id: 3,
+        chapterId: 4,
+        question: 'รถยนต์คันหนึ่งแล่นได้ระยะทาง 240 กิโลเมตร ใช้น้ำมัน 20 ลิตร ถ้ารถยนต์คันนี้มีน้ำมันอยู่ 15 ลิตร จะแล่นได้ระยะทางกี่กิโลเมตร',
+        options: ['160 กิโลเมตร', '175 กิโลเมตร', '180 กิโลเมตร', '200 กิโลเมตร'],
+        answer: 2,
+        explanation: 'ใช้บัญญัติไตรยางศ์:\n• น้ำมัน 20 ลิตร แล่นได้ 240 กิโลเมตร\n• น้ำมัน 1 ลิตร แล่นได้ 240 ÷ 20 = 12 กิโลเมตร\n• ดังนั้น น้ำมัน 15 ลิตร แล่นได้ 15 × 12 = 180 กิโลเมตร'
+      },
+      {
+        id: 4,
+        chapterId: 4,
+        question: 'ป้าแจ่มทำขนมตาลขาย จัดใส่กล่อง กล่องละ 8 ชิ้น ถ้าป้าแจ่มขายได้เงินทั้งหมด 360 บาท โดยขายกล่องละ 45 บาท ป้าแจ่มขายขนมตาลได้ทั้งหมดกี่ชิ้น',
+        options: ['56 ชิ้น', '64 ชิ้น', '72 ชิ้น', '80 ชิ้น'],
+        answer: 1,
+        explanation: 'วิธีคิด:\n• เงิน 45 บาท ได้ขนม 1 กล่อง (8 ชิ้น)\n• เงิน 360 บาท ได้ขนม 360 ÷ 45 = 8 กล่อง\n• ดังนั้น ขายขนมตาลได้ทั้งหมด 8 × 8 = 64 ชิ้น'
+      },
+
+      // ==================== บทที่ 5 ร้อยละ ====================
+      {
+        id: 5,
+        chapterId: 5,
+        question: 'โรงเรียนแห่งหนึ่งมีนักเรียนทั้งหมด 400 คน เป็นนักเรียนชายร้อยละ 45 ของนักเรียนทั้งหมด โรงเรียนนี้มีนักเรียนชายกี่คน',
+        options: ['160 คน', '180 คน', '200 คน', '220 คน'],
+        answer: 1,
+        explanation: 'วิธีคิด:\n• นักเรียนชายร้อยละ 45 ของ 400 คน\n• คิดเป็น (45/100) × 400 = 45 × 4 = 180 คน'
+      },
+      {
+        id: 6,
+        chapterId: 5,
+        question: 'ร้านค้าติดป้ายราคากระเป๋านักเรียนใบหนึ่ง 650 บาท ลดราคา 20% ร้านค้าลดราคากระเป๋านักเรียนกี่บาท',
+        options: ['110 บาท', '120 บาท', '130 บาท', '140 บาท'],
+        answer: 2,
+        explanation: 'วิธีคิด:\n• ลดราคา 20% หมายถึง ราคา 100 บาท ลดให้ 20 บาท\n• กระเป๋าราคา 650 บาท ลดราคา (20/100) × 650 = 130 บาท'
+      },
+      {
+        id: 7,
+        chapterId: 5,
+        question: 'พ่อค้าซื้อพัดลมมาราคา 800 บาท นำไปขายได้กำไร 15% พ่อค้าขายพัดลมราคาเครื่องละกี่บาท',
+        options: ['880 บาท', '900 บาท', '920 บาท', '950 บาท'],
+        answer: 2,
+        explanation: 'วิธีคิด:\n• ทุน 800 บาท ได้กำไร 15%\n• คิดเป็นเงินกำไร (15/100) × 800 = 120 บาท\n• ดังนั้น ราคาขาย = ทุน + กำไร = 800 + 120 = 920 บาท'
+      },
+      {
+        id: 8,
+        chapterId: 5,
+        question: 'ต้นกล้าซื้อจักรยานมาราคา 2,000 บาท ต่อมาขายให้เพื่อนไปในราคา 1,700 บาท ต้นกล้าขายจักรยานขาดทุนร้อยละเท่าใด',
+        options: ['ร้อยละ 12', 'ร้อยละ 15', 'ร้อยละ 18', 'ร้อยละ 20'],
+        answer: 1,
+        explanation: 'วิธีคิด:\n• ขาดทุนเป็นเงิน = 2,000 − 1,700 = 300 บาท\n• เทียบกับทุน 2,000 บาท: ขาดทุน 300 บาท\n• ถ้าทุน 100 บาท ขาดทุน = (300/2,000) × 100 = 15\n• ดังนั้น ขาดทุนร้อยละ 15'
+      },
+
+      // ==================== บทที่ 6 เส้นขนาน ====================
+      {
+        id: 9,
+        chapterId: 6,
+        question: 'จากรูป กำหนดให้เส้นตรง กข // คง และมีเส้นตัดขวาง จฉ ตัดผ่าน จงหาขนาดของมุม x',
+        svg: `
+          <svg viewBox="0 0 360 180" class="w-full max-w-[340px] h-auto">
+            <!-- Parallel lines -->
+            <line x1="30" y1="55" x2="320" y2="55" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="30" y1="130" x2="320" y2="130" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <!-- Parallel arrows -->
+            <path d="M240,49 L250,55 L240,61" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M240,124 L250,130 L240,136" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Transversal -->
+            <line x1="120" y1="15" x2="215" y2="165" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Labels for lines -->
+            <text x="12" y="60" font-size="16" font-weight="bold" fill="#1e293b">ก</text>
+            <text x="328" y="60" font-size="16" font-weight="bold" fill="#1e293b">ข</text>
+            <text x="12" y="135" font-size="16" font-weight="bold" fill="#1e293b">ค</text>
+            <text x="328" y="135" font-size="16" font-weight="bold" fill="#1e293b">ง</text>
+            <text x="108" y="18" font-size="16" font-weight="bold" fill="#dc2626">จ</text>
+            <text x="218" y="172" font-size="16" font-weight="bold" fill="#dc2626">ฉ</text>
+            <!-- Angle 115 deg (interior top-right) -->
+            <path d="M167,55 A22,22 0 0,1 157,74" fill="rgba(59,130,246,0.2)" stroke="#2563eb" stroke-width="2"/>
+            <text x="174" y="76" font-size="15" font-weight="bold" fill="#1d4ed8">115°</text>
+            <!-- Angle x (interior bottom-right) -->
+            <path d="M214,130 A22,22 0 0,0 183,112" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2"/>
+            <text x="206" y="114" font-size="16" font-weight="bold" fill="#b45309">x</text>
+          </svg>
+        `,
+        options: ['55°', '65°', '75°', '115°'],
+        answer: 1,
+        explanation: 'สมบัติของเส้นขนาน:\n• มุม 115° และมุม x เป็น "มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวาง"\n• เส้นตรงขนานกัน ผลบวกของมุมภายในที่อยู่บนข้างเดียวกันจะเท่ากับ 180°\n• ดังนั้น มุม x = 180° − 115° = 65°'
+      },
+      {
+        id: 10,
+        chapterId: 6,
+        question: 'จากรูป เส้นตรง AB ขนานกับเส้นตรง CD มุม y มีขนาดกี่องศา',
+        svg: `
+          <svg viewBox="0 0 360 180" class="w-full max-w-[340px] h-auto">
+            <line x1="35" y1="55" x2="325" y2="55" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="35" y1="130" x2="325" y2="130" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M260,49 L270,55 L260,61" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M260,124 L270,130 L260,136" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="115" y1="160" x2="235" y2="20" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="15" y="60" font-size="15" font-weight="bold" fill="#1e293b">A</text>
+            <text x="332" y="60" font-size="15" font-weight="bold" fill="#1e293b">B</text>
+            <text x="15" y="135" font-size="15" font-weight="bold" fill="#1e293b">C</text>
+            <text x="332" y="135" font-size="15" font-weight="bold" fill="#1e293b">D</text>
+            <!-- Angle 62 (interior top-left) -->
+            <path d="M182,55 A24,24 0 0,0 189,73" fill="rgba(5,150,105,0.2)" stroke="#059669" stroke-width="2"/>
+            <text x="148" y="77" font-size="15" font-weight="bold" fill="#047857">62°</text>
+            <!-- Alternate angle y (interior bottom-right) -->
+            <path d="M164,130 A24,24 0 0,0 156,112" fill="rgba(225,29,72,0.2)" stroke="#e11d48" stroke-width="2"/>
+            <text x="168" y="116" font-size="16" font-weight="bold" fill="#be123c">y</text>
+          </svg>
+        `,
+        options: ['28°', '62°', '118°', '128°'],
+        answer: 1,
+        explanation: 'สมบัติของเส้นขนาน:\n• มุม 62° และมุม y เป็น "มุมแย้ง" กัน\n• เมื่อเส้นตรงสองเส้นขนานกัน มุมแย้งจะมีขนาดเท่ากันเสมอ\n• ดังนั้น มุม y = 62°'
+      },
+      {
+        id: 11,
+        chapterId: 6,
+        question: 'ข้อใดเป็นสมบัติของเส้นตรง 2 เส้นที่ขนานกัน เมื่อมีเส้นตัดขวางมาตัด',
+        options: [
+          'มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวางรวมกันได้ 90°',
+          'มุมแย้งมีขนาดรวมกันได้ 180° เสมอ',
+          'มุมแย้งมีขนาดเท่ากันเสมอ',
+          'ระยะห่างระหว่างเส้นตรงทั้งสองเส้นจะค่อย ๆ แคบลง'
+        ],
+        answer: 2,
+        explanation: 'สมบัติของเส้นขนาน:\n• ระยะห่างระหว่างเส้นขนานทั้งสองเส้นจะเท่ากันเสมอ\n• มุมแย้งมีขนาดเท่ากันเสมอ\n• มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวางรวมกันได้ 180°'
+      },
+      {
+        id: 12,
+        chapterId: 6,
+        question: 'เส้นตรงคู่หนึ่งมีเส้นตัดขวางตัดผ่าน ทำให้เกิดมุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวางขนาด 78° และ 102° เส้นตรงคู่นี้ขนานกันหรือไม่ เพราะเหตุใด',
+        options: [
+          'ขนานกัน เพราะ 78° + 102° = 180°',
+          'ขนานกัน เพราะมุมทั้งสองมีขนาดต่างกัน 24°',
+          'ไม่ขนานกัน เพราะมุมทั้งสองมีขนาดไม่เท่ากัน',
+          'ไม่ขนานกัน เพราะผลบวกน้อยกว่า 200°'
+        ],
+        answer: 0,
+        explanation: 'การตรวจสอบเส้นขนาน:\n• ถ้ารวมมุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวางได้เท่ากับ 180° เส้นตรงคู่นั้นจะขนานกัน\n• ตรวจสอบ: 78° + 102° = 180° ดังนั้นเส้นตรงคู่นี้ขนานกัน'
+      },
+
+      // ==================== บทที่ 7 รูปสี่เหลี่ยม ====================
+      {
+        id: 13,
+        chapterId: 7,
+        question: 'จากรูป รูปสี่เหลี่ยมด้านขนาน กขคง มีความยาวฐาน 12 ซม. และสูง 7 ซม. มีพื้นที่กี่ตารางเซนติเมตร',
+        svg: `
+          <svg viewBox="0 0 360 175" class="w-full max-w-[340px] h-auto">
+            <!-- Parallelogram -->
+            <polygon points="85,35 305,35 265,135 45,135" fill="rgba(16,185,129,0.18)" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Height dashed line -->
+            <line x1="85" y1="35" x2="85" y2="135" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,5"/>
+            <!-- Right angle mark -->
+            <polyline points="85,121 99,121 99,135" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <!-- Vertices labels -->
+            <text x="72" y="27" font-size="15" font-weight="bold" fill="#065f46">ง</text>
+            <text x="310" y="27" font-size="15" font-weight="bold" fill="#065f46">ค</text>
+            <text x="270" y="150" font-size="15" font-weight="bold" fill="#065f46">ข</text>
+            <text x="30" y="150" font-size="15" font-weight="bold" fill="#065f46">ก</text>
+            <!-- Dimensions -->
+            <text x="155" y="158" font-size="15" font-weight="bold" fill="#047857" text-anchor="middle">ฐาน 12 ซม.</text>
+            <text x="122" y="92" font-size="14" font-weight="bold" fill="#b91c1c">สูง 7 ซม.</text>
+          </svg>
+        `,
+        options: ['38 ตารางเซนติเมตร', '42 ตารางเซนติเมตร', '84 ตารางเซนติเมตร', '96 ตารางเซนติเมตร'],
+        answer: 2,
+        explanation: 'สูตรพื้นที่รูปสี่เหลี่ยมด้านขนาน:\n• พื้นที่ = ความยาวฐาน × ความสูง\n• แทนค่า = 12 × 7 = 84 ตารางเซนติเมตร'
+      },
+      {
+        id: 14,
+        chapterId: 7,
+        question: 'จากรูป รูปสี่เหลี่ยมขนมเปียกปูนมีด้านยาวด้านละ 9 ซม. และสูง 6 ซม. มีพื้นที่กี่ตารางเซนติเมตร',
+        svg: `
+          <svg viewBox="0 0 360 175" class="w-full max-w-[340px] h-auto">
+            <!-- Rhombus -->
+            <polygon points="105,35 275,35 240,135 70,135" fill="rgba(59,130,246,0.16)" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Equal side ticks -->
+            <line x1="185" y1="29" x2="185" y2="41" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="155" y1="129" x2="155" y2="141" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="82" y1="85" x2="94" y2="85" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="252" y1="85" x2="264" y2="85" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Height line -->
+            <line x1="105" y1="35" x2="105" y2="135" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6,5"/>
+            <polyline points="105,121 119,121 119,135" fill="none" stroke="#ea580c" stroke-width="2"/>
+            <!-- Dimensions -->
+            <text x="155" y="158" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">ยาวด้านละ 9 ซม.</text>
+            <text x="142" y="92" font-size="14" font-weight="bold" fill="#c2410c">สูง 6 ซม.</text>
+          </svg>
+        `,
+        options: ['30 ตารางเซนติเมตร', '36 ตารางเซนติเมตร', '48 ตารางเซนติเมตร', '54 ตารางเซนติเมตร'],
+        answer: 3,
+        explanation: 'สูตรพื้นที่รูปสี่เหลี่ยมขนมเปียกปูน:\n• พื้นที่ = ความยาวฐาน × ความสูง\n• แทนค่า = 9 × 6 = 54 ตารางเซนติเมตร'
+      },
+      {
+        id: 15,
+        chapterId: 7,
+        question: 'รูปสี่เหลี่ยมชนิดใดที่มีด้านขนานกันเพียง 1 คู่เท่านั้น',
+        options: ['รูปสี่เหลี่ยมด้านขนาน', 'รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมคางหมู', 'รูปสี่เหลี่ยมรูปว่าว'],
+        answer: 2,
+        explanation: 'สมบัติของรูปสี่เหลี่ยม:\n• รูปสี่เหลี่ยมคางหมู มีด้านตรงข้ามขนานกันเพียง 1 คู่\n• ด้านขนานและขนมเปียกปูน มีด้านตรงข้ามขนานกัน 2 คู่\n• รูปว่าว ไม่มีด้านที่ขนานกัน'
+      },
+      {
+        id: 16,
+        chapterId: 7,
+        question: 'กระดาษรูปสี่เหลี่ยมด้านขนานแผ่นหนึ่งมีพื้นที่ 120 ตารางเซนติเมตร มีความยาวฐาน 15 เซนติเมตร กระดาษแผ่นนี้สูงกี่เซนติเมตร',
+        options: ['6 เซนติเมตร', '8 เซนติเมตร', '9 เซนติเมตร', '10 เซนติเมตร'],
+        answer: 1,
+        explanation: 'วิธีคิด:\n• พื้นที่ = ฐาน × สูง\n• ดังนั้น ความสูง = พื้นที่ ÷ ฐาน\n• ความสูง = 120 ÷ 15 = 8 เซนติเมตร'
+      },
+
+      // ==================== บทที่ 8 ปริมาตรและความจุ ====================
+      {
+        id: 17,
+        chapterId: 8,
+        question: 'จากรูป กล่องกระดาษทรงสี่เหลี่ยมมุมฉากมีความกว้าง 4 ซม. ยาว 6 ซม. และสูง 5 ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full max-w-[330px] h-auto">
+            <!-- Back hidden edges -->
+            <line x1="120" y1="30" x2="120" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="120" y1="115" x2="290" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="65" y1="150" x2="120" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Top face -->
+            <polygon points="65,65 120,30 290,30 235,65" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Front face -->
+            <polygon points="65,65 235,65 235,150 65,150" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Right face -->
+            <polygon points="235,65 290,30 290,115 235,150" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Labels -->
+            <text x="150" y="172" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ยาว 6 ซม.</text>
+            <text x="276" y="148" font-size="14" font-weight="bold" fill="#1e3a8a">กว้าง 4 ซม.</text>
+            <text x="300" y="78" font-size="14" font-weight="bold" fill="#b91c1c">สูง 5 ซม.</text>
+          </svg>
+        `,
+        options: ['15 ลูกบาศก์เซนติเมตร', '100 ลูกบาศก์เซนติเมตร', '120 ลูกบาศก์เซนติเมตร', '140 ลูกบาศก์เซนติเมตร'],
+        answer: 2,
+        explanation: 'สูตรปริมาตรทรงสี่เหลี่ยมมุมฉาก:\n• ปริมาตร = กว้าง × ยาว × สูง\n• แทนค่า = 4 × 6 × 5 = 120 ลูกบาศก์เซนติเมตร'
+      },
+      {
+        id: 18,
+        chapterId: 8,
+        question: 'ข้อใดกล่าวถึงความสัมพันธ์ของหน่วยปริมาตรและความจุได้ถูกต้อง',
+        options: [
+          '1 ลิตร เท่ากับ 100 มิลลิลิตร',
+          '1 ลิตร เท่ากับ 1,000 ลูกบาศก์เซนติเมตร',
+          '1 ลูกบาศก์เมตร เท่ากับ 100 ลิตร',
+          '1 ลูกบาศก์เซนติเมตร เท่ากับ 10 มิลลิลิตร'
+        ],
+        answer: 1,
+        explanation: 'ความสัมพันธ์ระหว่างหน่วยปริมาตรและความจุ:\n• 1 ลิตร = 1,000 มิลลิลิตร = 1,000 ลูกบาศก์เซนติเมตร\n• 1 ลูกบาศก์เมตร = 1,000 ลิตร\n• 1 มิลลิลิตร = 1 ลูกบาศก์เซนติเมตร'
+      },
+      {
+        id: 19,
+        chapterId: 8,
+        question: 'ตู้ปลาทรงสี่เหลี่ยมมุมฉากวัดขนาดภายในได้กว้าง 30 ซม. ยาว 50 ซม. และสูง 40 ซม. ตู้ปลาใบนี้จุน้ำได้กี่ลิตร',
+        options: ['40 ลิตร', '50 ลิตร', '60 ลิตร', '70 ลิตร'],
+        answer: 2,
+        explanation: 'วิธีคิด:\n• ความจุ = 30 × 50 × 40 = 60,000 ลูกบาศก์เซนติเมตร\n• เนื่องจาก 1,000 ลูกบาศก์เซนติเมตร = 1 ลิตร\n• ดังนั้น จุน้ำได้ 60,000 ÷ 1,000 = 60 ลิตร'
+      },
+      {
+        id: 20,
+        chapterId: 8,
+        question: 'กล่องเหล็กทรงสี่เหลี่ยมมุมฉากมีพื้นที่ฐาน 45 ตารางเซนติเมตร และสูง 8 เซนติเมตร กล่องเหล็กนี้มีปริมาตรกี่ลูกบาศก์เซนติเมตร',
+        options: ['320 ลูกบาศก์เซนติเมตร', '340 ลูกบาศก์เซนติเมตร', '360 ลูกบาศก์เซนติเมตร', '380 ลูกบาศก์เซนติเมตร'],
+        answer: 2,
+        explanation: 'สูตรปริมาตรทรงสี่เหลี่ยมมุมฉาก:\n• ปริมาตร = พื้นที่ฐาน × ความสูง\n• แทนค่า = 45 × 8 = 360 ลูกบาศก์เซนติเมตร'
+      }
+    ];
+
+    // ==================== STATE ====================
+    let examMode = 'all'; // 'all' หรือ 'chapter'
+    let selectedChapters = [4, 5, 6, 7, 8];
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: optionIndex }
+    let studentName = '';
+    let totalTimeSeconds = 40 * 60;
+    let remainingSeconds = 40 * 60;
+    let timerInterval = null;
+    let solutionFilter = 'all';
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function () {
+      renderChapterCheckboxes();
+      updateStartSummary();
+    };
+
+    function renderChapterCheckboxes() {
+      const container = document.getElementById('chapter-checkboxes');
+      container.innerHTML = CHAPTERS.map(ch => `
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-400 cursor-pointer transition">
+          <input
+            type="checkbox"
+            value="${ch.id}"
+            checked
+            onchange="onChapterToggle()"
+            class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+          />
+          <span class="text-sm font-medium text-slate-700">${ch.shortName}</span>
+          <span class="ml-auto text-xs text-slate-400">4 ข้อ</span>
+        </label>
+      `).join('');
+    }
+
+    function selectMode(mode) {
+      examMode = mode;
+      const allBtn = document.getElementById('mode-all-btn');
+      const chBtn = document.getElementById('mode-chapter-btn');
+      const allDot = document.getElementById('mode-all-dot');
+      const chDot = document.getElementById('mode-chapter-dot');
+      const chBox = document.getElementById('chapter-selection-box');
+
+      if (mode === 'all') {
+        allBtn.className = 'flex items-start gap-3 p-4 rounded-2xl border-2 border-blue-500 bg-blue-50/70 text-left transition cursor-pointer';
+        allDot.className = 'w-2.5 h-2.5 rounded-full bg-blue-600';
+        allDot.parentElement.className = 'w-5 h-5 mt-0.5 rounded-full border-2 border-blue-600 flex items-center justify-center shrink-0';
+
+        chBtn.className = 'flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition cursor-pointer';
+        chDot.className = 'w-2.5 h-2.5 rounded-full bg-transparent';
+        chDot.parentElement.className = 'w-5 h-5 mt-0.5 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0';
+
+        chBox.classList.add('hidden');
+      } else {
+        chBtn.className = 'flex items-start gap-3 p-4 rounded-2xl border-2 border-blue-500 bg-blue-50/70 text-left transition cursor-pointer';
+        chDot.className = 'w-2.5 h-2.5 rounded-full bg-blue-600';
+        chDot.parentElement.className = 'w-5 h-5 mt-0.5 rounded-full border-2 border-blue-600 flex items-center justify-center shrink-0';
+
+        allBtn.className = 'flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition cursor-pointer';
+        allDot.className = 'w-2.5 h-2.5 rounded-full bg-transparent';
+        allDot.parentElement.className = 'w-5 h-5 mt-0.5 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0';
+
+        chBox.classList.remove('hidden');
+      }
+      updateStartSummary();
+    }
+
+    function onChapterToggle() {
+      const checked = Array.from(document.querySelectorAll('#chapter-checkboxes input:checked')).map(el => Number(el.value));
+      selectedChapters = checked;
+      document.getElementById('chapter-error').classList.add('hidden');
+      updateStartSummary();
+    }
+
+    function updateStartSummary() {
+      const count = examMode === 'all' ? 20 : selectedChapters.length * 4;
+      const mins = examMode === 'all' ? 40 : selectedChapters.length * 8;
+      document.getElementById('summary-q-count').textContent = `${count} ข้อ`;
+      document.getElementById('summary-time').textContent = `${mins} นาที`;
+    }
+
+    // ==================== START EXAM ====================
+    function startExam() {
+      const nameInput = document.getElementById('student-name').value.trim();
+      const nameErr = document.getElementById('name-error');
+
+      if (!nameInput) {
+        nameErr.classList.remove('hidden');
+        document.getElementById('student-name').focus();
+        return;
+      }
+      nameErr.classList.add('hidden');
+      studentName = nameInput;
+
+      if (examMode === 'chapter' && selectedChapters.length === 0) {
+        document.getElementById('chapter-error').classList.remove('hidden');
+        return;
+      }
+
+      // เตรียมชุดข้อสอบ
+      const chosenChapters = examMode === 'all' ? [4, 5, 6, 7, 8] : selectedChapters;
+      activeQuestions = ALL_QUESTIONS.filter(q => chosenChapters.includes(q.chapterId));
+      userAnswers = {};
+      currentIndex = 0;
+
+      // ตั้งเวลา
+      totalTimeSeconds = (examMode === 'all' ? 40 : chosenChapters.length * 8) * 60;
+      remainingSeconds = totalTimeSeconds;
+
+      // สลับหน้าจอ
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+
+      const headerInfo = document.getElementById('header-exam-info');
+      headerInfo.classList.remove('hidden');
+      headerInfo.classList.add('flex');
+      document.getElementById('display-student-name').textContent = studentName;
+
+      // แสดงข้อแรก & เริ่มนาฬิกา
+      renderQuestion();
+      renderNavigator();
+      updateProgressBar();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById('timeout-modal').classList.remove('hidden');
+          document.getElementById('timeout-modal').classList.add('flex');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const s = Math.max(0, remainingSeconds) % 60;
+      document.getElementById('timer-text').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      const badge = document.getElementById('timer-badge');
+      if (remainingSeconds <= 120) {
+        badge.className = 'flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-300 px-3.5 py-1.5 rounded-full font-display font-semibold text-sm sm:text-base shadow-sm pulse-warning';
+      } else {
+        badge.className = 'flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200 px-3.5 py-1.5 rounded-full font-display font-semibold text-sm sm:text-base shadow-sm';
+      }
+    }
+
+    function closeTimeoutModalAndSubmit() {
+      document.getElementById('timeout-modal').classList.add('hidden');
+      document.getElementById('timeout-modal').classList.remove('flex');
+      submitExam();
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const ch = CHAPTERS.find(c => c.id === q.chapterId);
+
+      // Badge & Numbers
+      const badge = document.getElementById('q-chapter-badge');
+      badge.textContent = ch.name;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-display font-medium border ${ch.color}`;
+      document.getElementById('q-current-num').textContent = currentIndex + 1;
+      document.getElementById('q-total-num').textContent = activeQuestions.length;
+
+      // Text
+      document.getElementById('q-text').textContent = q.question;
+
+      // SVG
+      const svgBox = document.getElementById('q-svg-container');
+      if (q.svg) {
+        svgBox.innerHTML = q.svg;
+        svgBox.classList.remove('hidden');
+      } else {
+        svgBox.innerHTML = '';
+        svgBox.classList.add('hidden');
+      }
+
+      // Options
+      const optsContainer = document.getElementById('q-options');
+      const selectedOpt = userAnswers[q.id];
+      optsContainer.innerHTML = q.options.map((optText, idx) => {
+        const isSelected = selectedOpt === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectOption(${q.id}, ${idx})"
+            class="option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer ${
+              isSelected
+                ? 'border-blue-600 bg-blue-50 shadow-sm'
+                : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+            }"
+          >
+            <span class="w-9 h-9 rounded-xl font-display font-bold text-base flex items-center justify-center shrink-0 transition ${
+              isSelected
+                ? 'bg-blue-600 text-white'
+                : 'bg-slate-100 text-slate-600'
+            }">
+              ${THAI_CHOICE_LABELS[idx]}
+            </span>
+            <span class="text-base sm:text-lg ${isSelected ? 'font-semibold text-blue-950' : 'text-slate-700'}">
+              ${optText}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Prev / Next / Submit inline
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      const isLast = currentIndex === activeQuestions.length - 1;
+      document.getElementById('btn-next').classList.toggle('hidden', isLast);
+      document.getElementById('btn-submit-inline').classList.toggle('hidden', !isLast);
+    }
+
+    function selectOption(questionId, optionIndex) {
+      userAnswers[questionId] = optionIndex;
+      renderQuestion();
+      renderNavigator();
+      updateProgressBar();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = activeQuestions.map((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = userAnswers[q.id] !== undefined;
+
+        let classes = 'h-10 rounded-xl font-display font-semibold text-sm flex items-center justify-center border transition cursor-pointer ';
+        if (isCurrent) {
+          classes += 'bg-blue-600 text-white border-blue-600 shadow-md scale-105';
+        } else if (isAnswered) {
+          classes += 'bg-emerald-100 text-emerald-800 border-emerald-400 hover:bg-emerald-200';
+        } else {
+          classes += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+
+        return `<button type="button" onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function updateProgressBar() {
+      const total = activeQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const percent = Math.round((answered / total) * 100);
+
+      document.getElementById('progress-answered').textContent = answered;
+      document.getElementById('progress-total').textContent = total;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+    }
+
+    // ==================== SUBMIT MODAL ====================
+    function openConfirmSubmitModal() {
+      const total = activeQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      const msgEl = document.getElementById('submit-modal-message');
+      if (unanswered > 0) {
+        msgEl.innerHTML = `คุณยังไม่ได้ตอบอีก <strong class="text-rose-600">${unanswered} ข้อ</strong> จากทั้งหมด ${total} ข้อ<br/>ต้องการส่งข้อสอบตอนนี้เลยหรือไม่ครับ?`;
+      } else {
+        msgEl.innerHTML = `คุณตอบครบทั้ง <strong>${total} ข้อ</strong> เรียบร้อยแล้ว<br/>พร้อมดูผลคะแนนและเฉลยละเอียดหรือยังครับ?`;
+      }
+
+      const modal = document.getElementById('submit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmSubmitModal() {
+      const modal = document.getElementById('submit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== GRADE & SHOW RESULTS ====================
+    function submitExam() {
+      closeConfirmSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const usedSeconds = Math.max(1, totalTimeSeconds - remainingSeconds);
+      const usedM = Math.floor(usedSeconds / 60);
+      const usedS = usedSeconds % 60;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      const chapterStats = {};
+
+      activeQuestions.forEach(q => {
+        if (!chapterStats[q.chapterId]) {
+          chapterStats[q.chapterId] = { correct: 0, total: 0 };
+        }
+        chapterStats[q.chapterId].total++;
+
+        const ans = userAnswers[q.id];
+        if (ans === undefined) {
+          unansweredCount++;
+        } else if (ans === q.answer) {
+          correctCount++;
+          chapterStats[q.chapterId].correct++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+
+      // Update Header & Screens
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('header-exam-info').classList.add('hidden');
+      document.getElementById('header-exam-info').classList.remove('flex');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      document.getElementById('res-student-name').textContent = studentName;
+      document.getElementById('res-score-text').textContent = `${correctCount} / ${total}`;
+      document.getElementById('res-percent-text').textContent = `คิดเป็น ${percent}%`;
+      document.getElementById('res-correct-count').textContent = `${correctCount} ข้อ`;
+      document.getElementById('res-wrong-count').textContent = `${wrongCount} ข้อ`;
+      document.getElementById('res-unanswered-count').textContent = `${unansweredCount} ข้อ`;
+      document.getElementById('res-time-used').textContent = `${String(usedM).padStart(2, '0')}:${String(usedS).padStart(2, '0')}`;
+
+      let feedback = '';
+      if (percent >= 80) feedback = 'เก่งมากครับ! เข้าใจเนื้อหา ป.5 เทอม 2 ได้ยอดเยี่ยมเลย 🎉';
+      else if (percent >= 60) feedback = 'ทำได้ดีมากครับ! ลองทบทวนข้อที่ผิดอีกนิดก็จะเต็มแล้ว 💪';
+      else feedback = 'สู้ ๆ นะครับ! ลองดูเฉลยและวิธีคิดด้านล่างเพื่อฝึกฝนเพิ่มเติม 📚';
+      document.getElementById('res-feedback-msg').textContent = feedback;
+
+      // Render Chapter Breakdown
+      const breakdownEl = document.getElementById('chapter-breakdown-list');
+      breakdownEl.innerHTML = CHAPTERS.filter(ch => chapterStats[ch.id]).map(ch => {
+        const st = chapterStats[ch.id];
+        const chPct = Math.round((st.correct / st.total) * 100);
+        const barColor = chPct >= 75 ? 'bg-emerald-500' : chPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <div class="flex items-center justify-between text-sm mb-2">
+              <span class="font-display font-medium text-slate-700">${ch.name}</span>
+              <span class="font-display font-bold text-slate-800">${st.correct} / ${st.total} ข้อ (${chPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${chPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      solutionFilter = 'all';
+      renderSolutions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterSolutions(type) {
+      solutionFilter = type;
+      const allBtn = document.getElementById('filter-all');
+      const wrongBtn = document.getElementById('filter-wrong');
+      if (type === 'all') {
+        allBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white cursor-pointer';
+        wrongBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-600 cursor-pointer';
+      } else {
+        wrongBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-rose-600 text-white cursor-pointer';
+        allBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-600 cursor-pointer';
+      }
+      renderSolutions();
+    }
+
+    function renderSolutions() {
+      const container = document.getElementById('solutions-list');
+      const items = activeQuestions.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+        if (solutionFilter === 'wrong') {
+          return userAnswers[q.id] !== q.answer;
+        }
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center text-emerald-800 font-display font-medium">
+            สุดยอด! คุณตอบถูกทุกข้อ ไม่มีข้อที่ผิดเลยครับ 🎉
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, num }) => {
+        const ch = CHAPTERS.find(c => c.id === q.chapterId);
+        const userAns = userAnswers[q.id];
+        const isCorrect = userAns === q.answer;
+        const isUnanswered = userAns === undefined;
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-display font-semibold bg-emerald-100 text-emerald-700">✓ ตอบถูก</span>`
+          : isUnanswered
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-display font-semibold bg-slate-200 text-slate-700">– ไม่ได้ตอบ</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-display font-semibold bg-rose-100 text-rose-700">✗ ตอบผิด</span>`;
+
+        const userChoiceText = isUnanswered
+          ? 'ไม่ได้เลือกคำตอบ'
+          : `${THAI_CHOICE_LABELS[userAns]}. ${q.options[userAns]}`;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-display font-medium px-2.5 py-1 rounded-full border ${ch.color}">
+                ข้อที่ ${num} • ${ch.shortName}
+              </span>
+              ${statusBadge}
+            </div>
+
+            <p class="font-medium text-slate-800 text-base sm:text-lg mb-4 leading-relaxed">${q.question}</p>
+
+            ${q.svg ? `<div class="mb-4 flex justify-center bg-slate-50 rounded-2xl p-3 border border-slate-200">${q.svg}</div>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm mb-4">
+              <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+                <span class="font-semibold">คำตอบของคุณ:</span> ${userChoiceText}
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                <span class="font-semibold">คำตอบที่ถูกต้อง:</span> ${THAI_CHOICE_LABELS[q.answer]}. ${q.options[q.answer]}
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-sm text-slate-700 whitespace-pre-line leading-relaxed">
+              <div class="font-display font-semibold text-amber-800 mb-1">💡 วิธีคิดและคำอธิบาย:</div>
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function scrollToSolutions() {
+      document.getElementById('solutions-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function retakeExam() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
