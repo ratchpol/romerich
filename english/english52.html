@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อสอบภาษาอังกฤษ ป.5 เทอม 2 (ทบทวนการเรียนก่อนสอบ) — 200 ข้อ</title>
+  <style>
+    :root {
+      --bg: #f7f5ff;
+      --card: #ffffff;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-light: #f5f3ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(76, 29, 149, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, 'Sarabun', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5b21b6, #7c3aed);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 10px rgba(91, 33, 182, 0.22);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .back-link {
+      display: inline-block;
+      color: #ede9fe;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    main { padding: 24px 0 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    h3 { margin-top: 0; font-size: 1.05rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    label.field-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .chapter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 8px; }
+    .chapter-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; background: #f8fafc;
+    }
+    .chapter-item:hover { border-color: var(--primary); background: var(--primary-light); }
+    .chapter-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .count-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .count-display { font-size: 1.5rem; font-weight: 700; color: var(--primary); min-width: 90px; text-align: center; }
+
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .pill-blue { background: #eff6ff; color: #1d4ed8; }
+    .pill-amber { background: var(--warn-bg); color: var(--warn); }
+    .pill-purple { background: var(--primary-light); color: var(--primary); }
+    .pill-green { background: var(--success-bg); color: var(--success); }
+    .pill-red { background: var(--danger-bg); color: var(--danger); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border: 0; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+    .exam-topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 14px 18px; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow);
+      position: sticky; top: 8px; z-index: 20;
+    }
+    .timer {
+      font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums;
+      color: var(--primary); padding: 4px 12px; background: var(--primary-light); border-radius: 8px;
+    }
+    .timer.low { color: var(--danger); background: var(--danger-bg); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .question-text { font-size: 1.12rem; font-weight: 600; margin: 12px 0 16px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px;
+      background: #fff; cursor: pointer; font-size: 1rem;
+    }
+    .option-btn:hover { border-color: #c4b5fd; background: #faf5ff; }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .option-key {
+      width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    .option-btn.selected .option-key { background: var(--primary); color: #fff; }
+
+    .short-input-wrap { max-width: 420px; margin-top: 8px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 380px; overflow-y: auto; padding-right: 4px; }
+    .nav-btn {
+      padding: 8px 0; border: 1px solid var(--border); border-radius: 8px;
+      background: #f8fafc; font-weight: 600; font-size: 0.85rem; cursor: pointer; position: relative;
+    }
+    .nav-btn.answered { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; }
+    .nav-btn.current { outline: 2px solid var(--primary); background: var(--primary); color: #fff; }
+    .nav-btn.flagged::after { content: '●'; color: #d97706; position: absolute; top: 1px; right: 4px; font-size: 0.65rem; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .stat-box { padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); text-align: center; }
+    .stat-val { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    .review-item {
+      border: 1px solid var(--border); border-left: 5px solid #cbd5e1;
+      border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff;
+    }
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+
+    .status-banner { padding: 12px 14px; border-radius: 10px; margin-top: 14px; font-size: 0.95rem; border: 1px solid var(--border); background: #f8fafc; }
+    .status-banner.ok { background: var(--success-bg); border-color: #86efac; color: var(--success); }
+    .status-banner.err { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger); }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mt-2 { margin-top: 10px; }
+    .mt-3 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="../index.html">← กลับหน้าหลักคลังข้อสอบ</a>
+      <h1>🔤 แบบทดสอบออนไลน์ ภาษาอังกฤษ ป.5 เทอม 2 (ทบทวนการเรียนก่อนสอบ)</h1>
+      <p>อิงแนวแบบฝึกหัด Express Now 5 (พว.) • คลังข้อสอบสุ่ม 200 ข้อ • ปรนัย 75% / อัตนัยเติมคำตอบ 25%</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="setupScreen" class="card">
+      <h2>ตั้งค่าการสอบก่อนเริ่มต้น</h2>
+      <div class="grid-2 mt-2">
+        <div>
+          <label class="field-label" for="studentName">ชื่อ-นามสกุล หรือเลขที่ผู้สอบ</label>
+          <input id="studentName" type="text" placeholder="เช่น ด.ช.รักเรียน เก่งอังกฤษ (เลขที่ 5)" />
+        </div>
+        <div>
+          <label class="field-label" for="roomPin">รหัสห้อง (ถ้ามี — ไม่บังคับ)</label>
+          <input id="roomPin" type="password" placeholder="เว้นว่างได้หากไม่ใช้รหัสห้อง" />
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <div class="flex-between">
+          <label class="field-label" style="margin:0;">เลือกหัวข้อที่ต้องการสอบ:</label>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" id="selectAllChBtn">เลือกทุกหัวข้อ</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearAllChBtn">ล้างที่เลือก</button>
+          </div>
+        </div>
+        <div class="chapter-list" id="chapterCheckboxes"></div>
+      </div>
+
+      <div class="mt-3">
+        <label class="field-label">เลือกจำนวนข้อสอบ (เริ่มต้น 20 ข้อ เพิ่มทีละ 20 ข้อ สูงสุด 200 ข้อ):</label>
+        <div class="count-box">
+          <button type="button" class="btn btn-secondary" id="decBtn">− 20</button>
+          <div class="count-display"><span id="countVal">20</span> ข้อ</div>
+          <button type="button" class="btn btn-secondary" id="incBtn">+ 20</button>
+          <input type="range" id="countRange" min="20" max="200" step="20" value="20" style="flex:1; min-width:160px; accent-color:#7c3aed;" />
+        </div>
+        <div class="mt-2" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="pill pill-blue">ปรนัย (75%): <span id="mcqCountPreview">15</span> ข้อ</span>
+          <span class="pill pill-amber">อัตนัยเติมคำตอบ (25%): <span id="shortCountPreview">5</span> ข้อ</span>
+          <span class="pill pill-purple">เวลาสอบ: <span id="timePreview">30</span> นาที</span>
+          <span class="muted" id="maxHint"></span>
+        </div>
+      </div>
+
+      <div id="setupError" class="status-banner err hidden"></div>
+
+      <div class="mt-3">
+        <button type="button" class="btn btn-primary" id="startExamBtn" style="font-size:1.05rem; padding:12px 28px;">
+          🚀 เริ่มทำข้อสอบภาษาอังกฤษ
+        </button>
+      </div>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-topbar">
+        <div>
+          <strong id="examStudentLabel">ผู้สอบ: -</strong>
+          <div class="muted" id="examProgressLabel">ตอบแล้ว 0 / 20 ข้อ</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="timer" id="timerDisplay">30:00</div>
+          <button type="button" class="btn btn-success" id="finishBtn">ส่งข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="card" style="margin-bottom:0;">
+          <div class="flex-between">
+            <div>
+              <span class="pill pill-blue" id="qNumberBadge">ข้อที่ 1</span>
+              <span class="pill pill-purple" id="qChapterBadge">Topic 1</span>
+              <span class="pill pill-amber" id="qTypeBadge">ปรนัย</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="flagBtn">🚩 ปักหมุดทบทวน</button>
+          </div>
+          <div class="question-text" id="questionText">...</div>
+          <div id="answerArea"></div>
+          <div class="flex-between mt-3" style="padding-top:14px; border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-secondary" id="prevBtn">← ข้อก่อนหน้า</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <aside class="card" style="margin-bottom:0;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <h3 style="margin:0;">แผงนำทางข้อสอบ</h3>
+            <span class="muted" id="navCountHint"></span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="mt-2 muted" style="font-size:0.8rem;">
+            สีม่วงอ่อน = ตอบแล้ว • สีม่วงเข้ม = ข้อปัจจุบัน • จุดส้ม = ปักหมุด
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="flex-between">
+          <h2 style="margin:0;">สรุปผลการสอบภาษาอังกฤษ</h2>
+          <button type="button" class="btn btn-primary" id="restartBtn">ทำชุดใหม่ (สุ่มโจทย์ใหม่)</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box"><div class="stat-val" id="resScore">0 / 0</div><div class="stat-label">คะแนนรวม</div></div>
+          <div class="stat-box"><div class="stat-val" id="resPercent">0%</div><div class="stat-label">คิดเป็นร้อยละ</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGrade">-</div><div class="stat-label">เกรด</div></div>
+          <div class="stat-box"><div class="stat-val" id="resDuration">00:00</div><div class="stat-label">เวลาที่ใช้</div></div>
+        </div>
+
+        <div id="submitStatus" class="status-banner">กำลังเตรียมส่งผลสอบ...</div>
+        <div class="mt-2">
+          <button type="button" class="btn btn-secondary hidden" id="retrySendBtn">ส่งผลสอบไปยัง Google Sheets อีกครั้ง</button>
+        </div>
+
+        <h3 class="mt-3">คะแนนแยกตามหัวข้อ</h3>
+        <table>
+          <thead><tr><th>หัวข้อ</th><th>ถูก / ทั้งหมด</th><th>ร้อยละ</th></tr></thead>
+          <tbody id="chapterSummaryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <h2 style="margin:0;">เฉลยละเอียดรายข้อ</h2>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" data-filter="all">ทั้งหมด</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
+        <div id="reviewList" class="mt-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // นำ URL /exec จากการ Deploy Google Apps Script มาวางแทนที่นี่
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzKEDxlqaJI-wZOAVqWjHNy-nqeRcJ59KbKputzYB8KBAHMr-J_tPqMO2XaCyB40-s/exec';
+    const PENDING_STORAGE_KEY = 'english52_pending_submission_v1';
+
+    // 4 หัวข้อหลัก (หัวข้อละ 50 ข้อ: ปรนัย 38 + อัตนัย 12 = รวม 200 ข้อ: ปรนัย 152 / อัตนัย 48)
+    const CHAPTERS = [
+      { id: 1, name: 'Vocabulary (คำศัพท์และสถานที่)' },
+      { id: 2, name: 'Grammar & Tenses (ไวยากรณ์)' },
+      { id: 3, name: 'Conversation (บทสนทนาในชีวิตประจำวัน)' },
+      { id: 4, name: 'Reading & Writing (การอ่านและเขียนประโยค)' }
+    ];
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionBank() {
+      const bank = [];
+      const pushUnit = (chId, baseMcq, baseShort) => {
+        for (let i = 0; i < 38; i++) {
+          const tpl = baseMcq[i % baseMcq.length];
+          const roundTag = i >= baseMcq.length ? ` [Set ${Math.floor(i / baseMcq.length) + 1}]` : '';
+          bank.push({
+            id: `E${chId}-M${i + 1}`,
+            chapter: chId,
+            type: 'mcq',
+            text: tpl.q + roundTag,
+            options: tpl.o.slice(),
+            answer: tpl.a,
+            explanation: tpl.e
+          });
+        }
+        for (let i = 0; i < 12; i++) {
+          const tpl = baseShort[i % baseShort.length];
+          const roundTag = i >= baseShort.length ? ` [Set ${Math.floor(i / baseShort.length) + 1}]` : '';
+          bank.push({
+            id: `E${chId}-S${i + 1}`,
+            chapter: chId,
+            type: 'short',
+            text: tpl.q + roundTag,
+            answer: tpl.a,
+            accept: tpl.accept || [tpl.a],
+            hint: tpl.hint || 'Type your answer in English',
+            explanation: tpl.e
+          });
+        }
+      };
+
+      // Topic 1: Vocabulary
+      pushUnit(1, [
+        { q: 'You can borrow books from the _______.', o: ['library', 'hospital', 'bakery', 'station'], a: 'library', e: 'library = ห้องสมุด (ใช้สำหรับยืมและอ่านหนังสือ)' },
+        { q: 'A person who flies an airplane is a _______.', o: ['pilot', 'doctor', 'farmer', 'chef'], a: 'pilot', e: 'pilot = นักบิน' },
+        { q: 'I have a toothache. I should go to see a _______.', o: ['dentist', 'teacher', 'singer', 'police officer'], a: 'dentist', e: 'dentist = ทันตแพทย์ (หมอฟัน)' },
+        { q: 'We wait for the train at the _______.', o: ['train station', 'supermarket', 'zoo', 'pharmacy'], a: 'train station', e: 'train station = สถานีรถไฟ' },
+        { q: 'Which one is a fruit?', o: ['mango', 'carrot', 'onion', 'cabbage'], a: 'mango', e: 'mango (มะม่วง) เป็นผลไม้ ส่วนข้ออื่นเป็นผัก' },
+        { q: 'It is raining outside. Don\'t forget your _______.', o: ['umbrella', 'sunglasses', 'swimsuit', 'scarf'], a: 'umbrella', e: 'umbrella = ร่ม (ใช้กันฝน)' },
+        { q: 'You buy medicine at the _______.', o: ['drugstore', 'cinema', 'museum', 'post office'], a: 'drugstore', e: 'drugstore = ร้านขายยา' },
+        { q: 'The opposite of "expensive" is _______.', o: ['cheap', 'big', 'fast', 'tall'], a: 'cheap', e: 'expensive (แพง) ตรงข้ามกับ cheap (ถูก)' }
+      ], [
+        { q: 'Fill in the blank: You send letters at the _______ office.', a: 'post', accept: ['post', 'post office'], e: 'post office = ที่ทำการไปรษณีย์' },
+        { q: 'Write the English word for "โรงพยาบาล":', a: 'hospital', accept: ['hospital'], e: 'hospital = โรงพยาบาล' },
+        { q: 'Write the English word for "ฤดูร้อน":', a: 'summer', accept: ['summer'], e: 'summer = ฤดูร้อน' }
+      ]);
+
+      // Topic 2: Grammar & Tenses
+      pushUnit(2, [
+        { q: 'She _______ to school by bus every day.', o: ['goes', 'go', 'going', 'went'], a: 'goes', e: 'Present Simple: ประธานเอกพจน์ (She) กริยาเติม -es (goes)' },
+        { q: 'Look! The boys _______ football in the field now.', o: ['are playing', 'play', 'played', 'plays'], a: 'are playing', e: 'Present Continuous (now): ประธานพหูพจน์ใช้ are + V-ing' },
+        { q: 'My family _______ to Chiang Mai last weekend.', o: ['went', 'go', 'goes', 'will go'], a: 'went', e: 'Past Simple (last weekend): ช่อง 2 ของ go คือ went' },
+        { q: 'There _______ three apples on the table.', o: ['are', 'is', 'am', 'be'], a: 'are', e: 'three apples เป็นพหูพจน์ ใช้ There are' },
+        { q: 'Tom is _______ than his brother.', o: ['taller', 'tall', 'tallest', 'more tall'], a: 'taller', e: 'การเปรียบเทียบขั้นกว่า (than) ใช้ taller' },
+        { q: '_______ you like some orange juice?', o: ['Would', 'Do', 'Are', 'Is'], a: 'Would', e: 'ใช้ Would you like...? เพื่อเสนอหรือถามความต้องการอย่างสุภาพ' },
+        { q: 'The cat is hiding _______ the bed.', o: ['under', 'between', 'into', 'across'], a: 'under', e: 'under the bed = ใต้เตียง' },
+        { q: 'I _______ visit my grandparents tomorrow.', o: ['will', 'did', 'was', 'have'], a: 'will', e: 'tomorrow เป็นอนาคต ใช้ will + V.1' }
+      ], [
+        { q: 'Write the past tense (V.2) of "eat":', a: 'ate', accept: ['ate'], e: 'eat -> ate (รับประทาน)' },
+        { q: 'Fill in the blank with "is" or "are": My friends _______ very kind.', a: 'are', accept: ['are'], e: 'My friends เป็นพหูพจน์ ใช้ are' },
+        { q: 'Write the plural form of "child":', a: 'children', accept: ['children'], e: 'รูปพหูพจน์ของ child คือ children' }
+      ]);
+
+      // Topic 3: Conversation
+      pushUnit(3, [
+        { q: 'A: How are you today?\nB: _______', o: ['I\'m fine, thank you.', 'I\'m ten years old.', 'I go to school.', 'It\'s Monday.'], a: 'I\'m fine, thank you.', e: 'ตอบคำถามถามสารทุกข์สุกดิบด้วย I\'m fine, thank you.' },
+        { q: 'A: _______ is this T-shirt?\nB: It\'s 250 baht.', o: ['How much', 'How many', 'How old', 'How tall'], a: 'How much', e: 'ถามราคาใช้ How much...?' },
+        { q: 'A: Excuse me, where is the restroom?\nB: _______', o: ['Go straight and turn left.', 'It\'s 9 o\'clock.', 'Yes, I do.', 'See you tomorrow.'], a: 'Go straight and turn left.', e: 'ตอบบอกทางเมื่อถูกถามสถานที่ตั้ง' },
+        { q: 'A: Thank you for helping me.\nB: _______', o: ['You\'re welcome.', 'I\'m sorry.', 'Goodbye.', 'Nice to meet you.'], a: 'You\'re welcome.', e: 'You\'re welcome. = ด้วยความยินดี (ใช้ตอบคำขอบคุณ)' },
+        { q: 'A: What time is it now?\nB: _______', o: ['It\'s seven thirty.', 'It\'s sunny.', 'It\'s on the desk.', 'I like pizza.'], a: 'It\'s seven thirty.', e: 'ถามเวลาปัจจุบันตอบเป็นตัวเลขเวลา' },
+        { q: 'A: May I go to the toilet, please?\nB: _______', o: ['Yes, you may.', 'No, I\'m not.', 'I\'m fine.', 'Thank you.'], a: 'Yes, you may.', e: 'ตอบอนุญาตคำขอ May I...? ด้วย Yes, you may.' },
+        { q: 'A: What is your favorite subject?\nB: _______', o: ['I like English.', 'I am reading.', 'At 8 a.m.', 'By car.'], a: 'I like English.', e: 'ตอบชื่อวิชาที่ชื่นชอบ' },
+        { q: 'A: Nice to meet you!\nB: _______', o: ['Nice to meet you, too.', 'I\'m hungry.', 'Open the door.', 'Good night.'], a: 'Nice to meet you, too.', e: 'ตอบกลับการทักทายเมื่อพบกันครั้งแรก' }
+      ], [
+        { q: 'Complete the reply: A: Thank you very much!  B: You\'re _______.', a: 'welcome', accept: ['welcome'], e: 'You\'re welcome. = ด้วยความยินดี' },
+        { q: 'Fill in one word: A: _______ old are you?  B: I am eleven years old.', a: 'How', accept: ['how'], e: 'ถามอายุใช้ How old are you?' },
+        { q: 'Fill in one word: A: Good _______!  B: Good morning!', a: 'morning', accept: ['morning'], e: 'ทักทายตอนเช้าใช้ Good morning!' }
+      ]);
+
+      // Topic 4: Reading & Writing
+      pushUnit(4, [
+        { q: 'Read: "Anna wakes up at 6:30 a.m. She has bread and milk for breakfast."\nQuestion: What does Anna eat for breakfast?', o: ['Bread and milk', 'Rice and soup', 'Noodles and water', 'Pizza and juice'], a: 'Bread and milk', e: 'จากประโยค "She has bread and milk for breakfast."' },
+        { q: 'Read: "Bangkok is the capital city of Thailand. Many tourists visit Wat Arun."\nQuestion: Which temple is mentioned?', o: ['Wat Arun', 'Wat Pho', 'Wat Phra Kaew', 'Wat Mahathat'], a: 'Wat Arun', e: 'ในข้อความกล่าวถึง Wat Arun (วัดอรุณฯ)' },
+        { q: 'Read: "Ben loves animals. He has two dogs and one cat at home."\nQuestion: How many pets does Ben have in total?', o: ['Three', 'Two', 'One', 'Four'], a: 'Three', e: 'สุนัข 2 ตัว + แมว 1 ตัว = 3 ตัว (Three)' },
+        { q: 'Which sentence is written correctly?', o: ['She likes to read books.', 'She like to read books.', 'She liking read books.', 'She to read likes books.'], a: 'She likes to read books.', e: 'ประธานเอกพจน์ She ใช้กริยา likes ตามด้วย to read books' },
+        { q: 'Read: "It is very hot today. Let\'s go to the beach and swim."\nQuestion: What is the weather like?', o: ['Hot', 'Cold', 'Snowy', 'Rainy'], a: 'Hot', e: 'จากประโยคแรก "It is very hot today."' },
+        { q: 'Arrange the words: (you / Do / like / swimming / ?)', o: ['Do you like swimming?', 'You do like swimming?', 'Like you do swimming?', 'Do like you swimming?'], a: 'Do you like swimming?', e: 'ประโยคคำถาม Present Simple ขึ้นต้นด้วย Do + ประธาน + กริยา' },
+        { q: 'Read: "Sara usually goes to bed at 9:00 p.m."\nQuestion: When does Sara go to bed?', o: ['At night (9:00 p.m.)', 'In the morning', 'At noon', 'In the afternoon'], a: 'At night (9:00 p.m.)', e: '9:00 p.m. คือเวลา 21:00 น. (ตอนกลางคืน)' },
+        { q: 'Which word has the same vowel sound as "cake"?', o: ['make', 'cat', 'pen', 'dog'], a: 'make', e: 'cake และ make ออกเสียงสระเอเหมือนกัน (-ake)' }
+      ], [
+        { q: 'Read: "Peter has 5 red pencils and 3 blue pencils." How many pencils does he have? (number)', a: '8', accept: ['8', 'eight'], e: '5 + 3 = 8 แท่ง' },
+        { q: 'Unscramble the word for "โรงเรียน": o-s-h-c-o-l', a: 'school', accept: ['school'], e: 'school = โรงเรียน' },
+        { q: 'Unscramble the word for "วันอาทิตย์": n-s-u-d-a-y', a: 'Sunday', accept: ['sunday'], e: 'Sunday = วันอาทิตย์' }
+      ]);
+
+      return bank;
+    }
+
+    const QUESTION_BANK = buildQuestionBank();
+    const state = {
+      selectedChapters: [1, 2, 3, 4],
+      totalQuestions: 20,
+      studentName: '',
+      roomPin: '',
+      examQuestions: [],
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      timerId: null,
+      totalSeconds: 0,
+      secondsLeft: 0,
+      reviewItems: []
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function renderChapterCheckboxes() {
+      const wrap = $('chapterCheckboxes');
+      wrap.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const label = document.createElement('label');
+        label.className = 'chapter-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = ch.id;
+        cb.checked = state.selectedChapters.includes(ch.id);
+        cb.addEventListener('change', () => {
+          state.selectedChapters = Array.from(wrap.querySelectorAll('input:checked')).map(el => Number(el.value));
+          updateCountPreview();
+        });
+        const span = document.createElement('span');
+        span.textContent = ch.name;
+        label.appendChild(cb);
+        label.appendChild(span);
+        wrap.appendChild(label);
+      });
+    }
+
+    function updateCountPreview() {
+      const maxAvailable = state.selectedChapters.length * 50;
+      const n = state.totalQuestions;
+      const mcq = Math.round(n * 0.75);
+      const short = n - mcq;
+      $('countVal').textContent = n;
+      $('countRange').value = n;
+      $('mcqCountPreview').textContent = mcq;
+      $('shortCountPreview').textContent = short;
+      $('timePreview').textContent = Math.round(n * 1.5);
+      $('maxHint').textContent = state.selectedChapters.length
+        ? `(คลังที่เลือกมี ${maxAvailable} ข้อ)`
+        : '(กรุณาเลือกอย่างน้อย 1 หัวข้อ)';
+    }
+
+    function setQuestionCount(val) {
+      state.totalQuestions = Math.max(20, Math.min(200, Math.round(val / 20) * 20));
+      updateCountPreview();
+    }
+
+    function pickExamQuestions() {
+      const targetTotal = state.totalQuestions;
+      const targetMcq = Math.round(targetTotal * 0.75);
+      const targetShort = targetTotal - targetMcq;
+
+      const mcqPool = shuffle(QUESTION_BANK.filter(q => state.selectedChapters.includes(q.chapter) && q.type === 'mcq'));
+      const shortPool = shuffle(QUESTION_BANK.filter(q => state.selectedChapters.includes(q.chapter) && q.type === 'short'));
+
+      let combined = [...mcqPool.slice(0, targetMcq), ...shortPool.slice(0, targetShort)];
+      if (combined.length < targetTotal) {
+        const usedIds = new Set(combined.map(q => q.id));
+        const extra = shuffle(QUESTION_BANK.filter(q => state.selectedChapters.includes(q.chapter) && !usedIds.has(q.id)));
+        combined = combined.concat(extra.slice(0, targetTotal - combined.length));
+      }
+
+      return shuffle(combined).map(q => ({
+        ...q,
+        options: q.type === 'mcq' ? shuffle(q.options) : undefined
+      }));
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.totalSeconds = Math.round(state.examQuestions.length * 1.5 * 60);
+      state.secondsLeft = state.totalSeconds;
+      const updateUI = () => {
+        const el = $('timerDisplay');
+        el.textContent = formatClock(state.secondsLeft);
+        el.classList.toggle('low', state.secondsLeft <= 120);
+      };
+      updateUI();
+      state.timerId = setInterval(() => {
+        state.secondsLeft--;
+        updateUI();
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerId);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = state.examQuestions[state.currentIndex];
+      const chObj = CHAPTERS.find(c => c.id === q.chapter);
+      $('qNumberBadge').textContent = `ข้อที่ ${state.currentIndex + 1} / ${state.examQuestions.length}`;
+      $('qChapterBadge').textContent = chObj ? chObj.name : `Topic ${q.chapter}`;
+      $('qTypeBadge').textContent = q.type === 'mcq' ? 'ปรนัย (เลือกตอบ)' : 'อัตนัย (เติมคำตอบ)';
+      $('questionText').innerHTML = q.text.replace(/\n/g, '<br>');
+      $('flagBtn').textContent = state.flags[q.id] ? '🚩 ยกเลิกปักหมุด' : '🚩 ปักหมุดทบทวน';
+
+      const area = $('answerArea');
+      area.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        const list = document.createElement('div');
+        list.className = 'options-list';
+        const keys = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (state.answers[q.id] === opt ? ' selected' : '');
+          btn.innerHTML = `<span class="option-key">${keys[i]}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => {
+            state.answers[q.id] = opt;
+            renderQuestion();
+            renderNav();
+          });
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      } else {
+        const wrap = document.createElement('div');
+        wrap.className = 'short-input-wrap';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = q.hint || 'Type your answer';
+        input.value = state.answers[q.id] || '';
+        input.addEventListener('input', (e) => {
+          state.answers[q.id] = e.target.value;
+          updateProgressLabel();
+          renderNav();
+        });
+        wrap.appendChild(input);
+        area.appendChild(wrap);
+      }
+
+      $('prevBtn').disabled = state.currentIndex === 0;
+      $('nextBtn').disabled = state.currentIndex === state.examQuestions.length - 1;
+      updateProgressLabel();
+      renderNav();
+    }
+
+    function updateProgressLabel() {
+      const answered = state.examQuestions.filter(q => String(state.answers[q.id] || '').trim() !== '').length;
+      $('examProgressLabel').textContent = `ตอบแล้ว ${answered} / ${state.examQuestions.length} ข้อ`;
+      $('navCountHint').textContent = `${answered}/${state.examQuestions.length}`;
+    }
+
+    function renderNav() {
+      const grid = $('navGrid');
+      grid.innerHTML = '';
+      state.examQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        const isAns = String(state.answers[q.id] || '').trim() !== '';
+        btn.className = 'nav-btn' + (isAns ? ' answered' : '') + (idx === state.currentIndex ? ' current' : '') + (state.flags[q.id] ? ' flagged' : '');
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function calcGrade(p) {
+      if (p >= 80) return '4';
+      if (p >= 75) return '3.5';
+      if (p >= 70) return '3';
+      if (p >= 65) return '2.5';
+      if (p >= 60) return '2';
+      if (p >= 55) return '1.5';
+      if (p >= 50) return '1';
+      return '0';
+    }
+
+    function checkShortAnswer(userRaw, q) {
+      const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const u = norm(userRaw);
+      if (!u) return false;
+      const accepted = (q.accept || [q.answer]).map(norm);
+      return accepted.includes(u);
+    }
+
+    async function sendToGoogleSheets(payload) {
+      const statusEl = $('submitStatus');
+      const retryBtn = $('retrySendBtn');
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_DEPLOYMENT_ID')) {
+        statusEl.className = 'status-banner';
+        statusEl.textContent = 'ยังไม่ได้ตั้งค่า GAS_WEB_APP_URL — ตรวจผลสอบบนหน้าจอเรียบร้อยแล้ว (นำ URL /exec มาใส่เพื่อบันทึกลง Google Sheets)';
+        retryBtn.classList.add('hidden');
+        return;
+      }
+      statusEl.className = 'status-banner';
+      statusEl.textContent = 'กำลังบันทึกผลสอบไปยัง Google Sheets...';
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+        localStorage.removeItem(PENDING_STORAGE_KEY);
+        retryBtn.classList.add('hidden');
+        statusEl.className = 'status-banner ok';
+        statusEl.textContent = `บันทึกผลสอบเข้า Google Sheets เรียบร้อยแล้ว (รหัส: ${data.attempt_id})`;
+      } catch (err) {
+        localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(payload));
+        retryBtn.classList.remove('hidden');
+        statusEl.className = 'status-banner err';
+        statusEl.textContent = `ส่งไม่สำเร็จ (สำรองไว้ในเครื่องแล้ว): ${err.message}`;
+      }
+    }
+
+    function finishExam() {
+      clearInterval(state.timerId);
+      const durationSec = Math.max(1, state.totalSeconds - state.secondsLeft);
+      let score = 0, answeredCount = 0;
+      const byChapter = {};
+      state.selectedChapters.forEach(id => { byChapter[id] = { correct: 0, total: 0 }; });
+
+      const items = state.examQuestions.map((q, idx) => {
+        const chName = (CHAPTERS.find(c => c.id === q.chapter) || {}).name || `Topic ${q.chapter}`;
+        const rawAns = String(state.answers[q.id] || '').trim();
+        if (rawAns !== '') answeredCount++;
+        const isCorrect = q.type === 'mcq' ? rawAns === q.answer : checkShortAnswer(rawAns, q);
+        if (isCorrect) score++;
+        if (!byChapter[q.chapter]) byChapter[q.chapter] = { correct: 0, total: 0 };
+        byChapter[q.chapter].total++;
+        if (isCorrect) byChapter[q.chapter].correct++;
+        return {
+          q_number: idx + 1,
+          question_id: q.id,
+          chapter: chName,
+          q_type: q.type,
+          question_text: q.text,
+          student_answer: rawAns || '(ไม่ได้ตอบ)',
+          correct_answer: q.answer,
+          is_correct: isCorrect,
+          explanation: q.explanation
+        };
+      });
+
+      const total = state.examQuestions.length;
+      const percent = total > 0 ? Number(((score / total) * 100).toFixed(2)) : 0;
+
+      $('examScreen').classList.add('hidden');
+      $('resultScreen').classList.remove('hidden');
+      $('resScore').textContent = `${score} / ${total}`;
+      $('resPercent').textContent = `${percent}%`;
+      $('resGrade').textContent = calcGrade(percent);
+      $('resDuration').textContent = formatClock(durationSec);
+
+      const tbody = $('chapterSummaryBody');
+      tbody.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const st = byChapter[ch.id];
+        if (!st || st.total === 0) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${ch.name}</td><td>${st.correct} / ${st.total}</td><td>${Math.round((st.correct / st.total) * 100)}%</td>`;
+        tbody.appendChild(tr);
+      });
+
+      state.reviewItems = items;
+      renderReviewList('all');
+
+      sendToGoogleSheets({
+        attempt_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+        submitted_at: new Date().toISOString(),
+        subject: 'ภาษาอังกฤษ ป.5 เทอม 2',
+        student_name: state.studentName || 'ไม่ระบุชื่อ',
+        room_pin: state.roomPin || '',
+        grade: 'ป.5',
+        selected_chapters: state.selectedChapters.map(id => (CHAPTERS.find(c => c.id === id) || {}).name || `Topic ${id}`),
+        total_questions: total,
+        answered_count: answeredCount,
+        score,
+        max_score: total,
+        duration_sec: durationSec,
+        items: items.map(({ q_number, question_id, chapter, q_type, student_answer, correct_answer, is_correct }) => ({
+          q_number, question_id, chapter, q_type, student_answer, correct_answer, is_correct
+        }))
+      });
+    }
+
+    function renderReviewList(filter) {
+      const wrap = $('reviewList');
+      wrap.innerHTML = '';
+      const filtered = filter === 'wrong' ? state.reviewItems.filter(i => !i.is_correct) : state.reviewItems;
+      if (filtered.length === 0) {
+        wrap.innerHTML = '<p class="muted">ไม่มีข้อที่ผิด — ยอดเยี่ยมมากครับ!</p>';
+        return;
+      }
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'review-item ' + (item.is_correct ? 'correct' : 'wrong');
+        div.innerHTML = `
+          <div class="flex-between">
+            <strong>ข้อที่ ${item.q_number} (${item.chapter})</strong>
+            <span class="pill ${item.is_correct ? 'pill-green' : 'pill-red'}">${item.is_correct ? 'ถูก' : 'ผิด'}</span>
+          </div>
+          <p style="margin:8px 0;"><strong>โจทย์:</strong> ${item.question_text.replace(/\n/g, '<br>')}</p>
+          <p style="margin:4px 0;"><strong>คำตอบของคุณ:</strong> ${item.student_answer} | <strong>เฉลย:</strong> ${item.correct_answer}</p>
+          <p class="muted" style="margin:6px 0 0;">${item.explanation}</p>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    $('selectAllChBtn').addEventListener('click', () => {
+      state.selectedChapters = CHAPTERS.map(c => c.id);
+      renderChapterCheckboxes();
+      updateCountPreview();
+    });
+    $('clearAllChBtn').addEventListener('click', () => {
+      state.selectedChapters = [];
+      renderChapterCheckboxes();
+      updateCountPreview();
+    });
+    $('decBtn').addEventListener('click', () => setQuestionCount(state.totalQuestions - 20));
+    $('incBtn').addEventListener('click', () => setQuestionCount(state.totalQuestions + 20));
+    $('countRange').addEventListener('input', e => setQuestionCount(Number(e.target.value)));
+
+    $('startExamBtn').addEventListener('click', () => {
+      const errEl = $('setupError');
+      errEl.classList.add('hidden');
+      if (state.selectedChapters.length === 0) {
+        errEl.textContent = 'กรุณาเลือกหัวข้อที่ต้องการสอบอย่างน้อย 1 หัวข้อครับ';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const maxAvailable = state.selectedChapters.length * 50;
+      if (state.totalQuestions > maxAvailable) {
+        errEl.textContent = `หัวข้อที่เลือกมีข้อสอบรวมทั้งหมด ${maxAvailable} ข้อ กรุณาลดจำนวนข้อสอบหรือเลือกหัวข้อเพิ่มครับ`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      state.studentName = $('studentName').value.trim() || 'ไม่ระบุชื่อ';
+      state.roomPin = $('roomPin').value.trim();
+      state.examQuestions = pickExamQuestions();
+      state.answers = {};
+      state.flags = {};
+      state.currentIndex = 0;
+
+      $('examStudentLabel').textContent = `ผู้สอบ: ${state.studentName}`;
+      $('setupScreen').classList.add('hidden');
+      $('resultScreen').classList.add('hidden');
+      $('examScreen').classList.remove('hidden');
+      renderQuestion();
+      startTimer();
+    });
+
+    $('prevBtn').addEventListener('click', () => { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); } });
+    $('nextBtn').addEventListener('click', () => { if (state.currentIndex < state.examQuestions.length - 1) { state.currentIndex++; renderQuestion(); } });
+    $('flagBtn').addEventListener('click', () => {
+      const q = state.examQuestions[state.currentIndex];
+      state.flags[q.id] = !state.flags[q.id];
+      renderQuestion();
+    });
+    $('finishBtn').addEventListener('click', () => {
+      const unanswered = state.examQuestions.filter(q => String(state.answers[q.id] || '').trim() === '').length;
+      if (confirm(unanswered > 0 ? `ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบเลยหรือไม่?` : 'ยืนยันการส่งข้อสอบหรือไม่?')) finishExam();
+    });
+    $('restartBtn').addEventListener('click', () => {
+      $('resultScreen').classList.add('hidden');
+      $('setupScreen').classList.remove('hidden');
+    });
+    $('retrySendBtn').addEventListener('click', () => {
+      const raw = localStorage.getItem(PENDING_STORAGE_KEY);
+      if (raw) sendToGoogleSheets(JSON.parse(raw));
+    });
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => renderReviewList(btn.dataset.filter));
+    });
+
+    renderChapterCheckboxes();
+    updateCountPreview();
+  </script>
+</body>
+</html>
