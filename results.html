@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ศูนย์รวมผลการสอบออนไลน์ ป.5 ดึงข้อมูลคะแนนล่าสุดจาก Google Sheets พร้อมค้นหาชื่อและกรองรายวิชา" />
+  <title>ผลการสอบ — Romerich Exam Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f1a;
+      color: #fff;
+      font-family: 'Sarabun', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ---- animated grid ---- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+
+    /* ---- floating particles (canvas) ---- */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- glowing orbs ---- */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-blue {
+      width: 500px; height: 500px;
+      background: rgba(37,99,235,0.2);
+      top: -150px; left: -100px;
+      animation: orbBlue 14s ease-in-out infinite alternate;
+    }
+    .orb-green {
+      width: 400px; height: 400px;
+      background: rgba(5,150,105,0.16);
+      bottom: -100px; right: -100px;
+      animation: orbGreen 18s ease-in-out infinite alternate;
+    }
+    .orb-red {
+      width: 350px; height: 350px;
+      background: rgba(225,29,72,0.13);
+      top: 35%; left: 45%;
+      animation: orbRed 22s ease-in-out infinite alternate;
+    }
+    @keyframes orbBlue {
+      0%   { transform: translate(0,   0)   scale(1);    }
+      50%  { transform: translate(80px, 60px) scale(1.1); }
+      100% { transform: translate(20px, 120px) scale(0.95); }
+    }
+    @keyframes orbGreen {
+      0%   { transform: translate(0,   0)    scale(1);    }
+      50%  { transform: translate(-60px, -80px) scale(1.12); }
+      100% { transform: translate(-120px, 40px) scale(0.9); }
+    }
+    @keyframes orbRed {
+      0%   { transform: translate(0,  0)    scale(1);    }
+      33%  { transform: translate(60px, -60px) scale(1.08); }
+      66%  { transform: translate(-40px, 80px) scale(0.95); }
+      100% { transform: translate(80px, 40px)  scale(1.05); }
+    }
+
+    /* ---- header ---- */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1e293b 50%, #334155 100%);
+      padding: 36px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+      width: 100%;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header .subtitle { margin: 0; font-size: 0.92rem; color: #94a3b8; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---- buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-1px);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-outline {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #e2e8f0;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .btn-del {
+      background: rgba(225,29,72,0.16);
+      border: 1px solid rgba(251,113,133,0.35);
+      color: #fda4af;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+    }
+    .btn-del:hover:not(:disabled) {
+      background: rgba(225,29,72,0.34);
+      border-color: rgba(251,113,133,0.65);
+      color: #fff;
+    }
+
+    /* ---- layout ---- */
+    main { flex: 1; position: relative; z-index: 1; padding: 26px 0 48px; }
+    main.container { padding-top: 28px !important; }
+
+    /* ---- stat cards ---- */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      padding: 18px;
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
+    .stat-card .label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .stat-card .value { font-size: 1.7rem; font-weight: 800; color: #fff; }
+
+    /* ---- toolbar ---- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      padding: 14px 16px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select {
+      padding: 10px 13px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .toolbar input::placeholder { color: #64748b; }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .toolbar select { cursor: pointer; }
+    .toolbar select option { background: #1e293b; color: #fff; }
+    .toolbar input:focus, .toolbar select:focus {
+      border-color: rgba(96,165,250,0.6);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+    }
+    .toolbar .result-count {
+      margin-left: auto;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ---- table ---- */
+    .table-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      background: rgba(255,255,255,0.06);
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    td {
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background 0.12s ease; }
+    tbody tr:hover td { background: rgba(255,255,255,0.04); }
+    td .name { font-weight: 700; color: #fff; }
+    td .subject-chip {
+      display: inline-flex;
+      background: rgba(37,99,235,0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td .score { font-variant-numeric: tabular-nums; font-weight: 600; color: #e2e8f0; }
+
+    /* ---- ACCESS GATE overlay ---- */
+    #accessGate {
+      position: fixed;
+      inset: 0;
+      background: #0f0f1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    #accessGate.hidden { display: none; }
+    .gate-box {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 32px 28px 28px;
+      backdrop-filter: blur(16px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .gate-icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .gate-box h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin: 0 0 6px;
+    }
+    .gate-box p {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin: 0 0 20px;
+    }
+    .gate-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .gate-dots { display: flex; gap: 8px; align-items: center; min-height: 20px; flex-wrap: wrap; }
+    .gate-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      box-shadow: 0 0 8px rgba(96,165,250,0.5);
+    }
+    .gate-dot.empty {
+      background: rgba(255,255,255,0.12);
+      box-shadow: none;
+    }
+    .gate-len { font-size: 0.8rem; color: #475569; font-weight: 600; white-space: nowrap; }
+    .gate-error {
+      min-height: 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f87171;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .gate-numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .gate-key {
+      height: 52px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.1s, border-color 0.1s;
+      user-select: none;
+    }
+    .gate-key:hover:not(:disabled) { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.25); }
+    .gate-key:active:not(:disabled) { transform: scale(0.93); background: rgba(37,99,235,0.3); }
+    .gate-key.key-clear { font-size: 0.88rem; color: #94a3b8; }
+    .gate-key.key-del { font-size: 1rem; color: #f87171; background: rgba(225,29,72,0.1); border-color: rgba(248,113,133,0.2); }
+    .gate-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: 0;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .gate-submit:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .gate-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ---- badges ---- */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-good { background: rgba(21,128,61,0.25); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .badge-warn { background: rgba(180,83,9,0.25); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .badge-bad  { background: rgba(185,28,28,0.25); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+
+    .status { text-align: center; padding: 36px 16px; color: #94a3b8; }
+
+    /* ---- PIN NumPad Modal ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 15, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .pin-modal {
+      width: 100%;
+      max-width: 350px;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 24px 22px 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.18s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pin-modal.shake {
+      animation: shakeX 0.32s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .pin-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .pin-header p {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .pin-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .pin-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-height: 22px;
+      flex: 1;
+    }
+    .pin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #60a5fa, #fb7185);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.55);
+    }
+    .pin-masked-text {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pin-eye {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pin-eye:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    .pin-error {
+      min-height: 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fda4af;
+      margin-bottom: 10px;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .numpad-key {
+      height: 54px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+    .numpad-key:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .numpad-key:active:not(:disabled) {
+      transform: scale(0.94);
+      background: rgba(96, 165, 250, 0.28);
+    }
+    .numpad-key.key-sub {
+      font-size: 0.92rem;
+      color: #94a3b8;
+    }
+    .numpad-key.key-del {
+      font-size: 1rem;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.12);
+      border-color: rgba(251, 113, 133, 0.25);
+    }
+
+    .pin-footer {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+    .btn-confirm-del {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fff;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.12s ease, transform 0.12s ease;
+    }
+    .btn-confirm-del:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-confirm-del:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-cancel-pin {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel-pin:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+    /* ---- toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---- footer ---- */
+    footer {
+      color: #475569;
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 20px 16px 32px;
+      position: relative;
+      z-index: 1;
+    }
+    footer a { color: #93c5fd; font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <div>
+        <h1>📊 ผลการสอบ</h1>
+        <p class="subtitle">ดึงข้อมูลล่าสุดจาก Google Sheets อัตโนมัติ</p>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline">← กลับหน้าหลัก</a>
+        <button class="btn" onclick="loadResults()">↻ รีเฟรช</button>
+        <button class="btn btn-outline" onclick="lockResults()">🔒 ล็อก</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="label">📝 จำนวนการสอบทั้งหมด</div>
+        <div class="value" id="statCount">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">📈 คะแนนเฉลี่ย</div>
+        <div class="value" id="statAvg">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">🏆 คะแนนสูงสุด</div>
+        <div class="value" id="statMax">-</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อผู้สอบ..." oninput="renderTable()">
+      <select id="subjectFilter" onchange="renderTable()">
+        <option value="">ทุกวิชา</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>วันที่ / เวลา</th>
+              <th>ชื่อผู้สอบ</th>
+              <th>วิชา</th>
+              <th>คะแนน</th>
+              <th>คิดเป็น %</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="6" class="status">กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Romerich • <a href="index.html">กลับหน้าหลักคลังข้อสอบ</a>
+  </footer>
+
+  <!-- PIN Number Pad Modal (Delete) -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-modal" id="pinCard">
+      <div class="pin-header">
+        <h3 id="pinTitle">🔐 ยืนยัน PIN เพื่อลบ</h3>
+        <p id="pinSubtitle">กรอกรหัส PIN ด้วยแป้นตัวเลข (รองรับแป้นพิมพ์ 0–9)</p>
+      </div>
+
+      <div class="pin-display">
+        <div class="pin-dots" id="pinDots"></div>
+        <span class="pin-masked-text" id="pinLenText">0 หลัก</span>
+        <button type="button" class="pin-eye" id="pinEyeBtn" onclick="togglePinVisibility()">แสดง</button>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+
+      <div class="numpad" id="numpad">
+        <button type="button" class="numpad-key" data-digit="7">7</button>
+        <button type="button" class="numpad-key" data-digit="8">8</button>
+        <button type="button" class="numpad-key" data-digit="9">9</button>
+        <button type="button" class="numpad-key" data-digit="4">4</button>
+        <button type="button" class="numpad-key" data-digit="5">5</button>
+        <button type="button" class="numpad-key" data-digit="6">6</button>
+        <button type="button" class="numpad-key" data-digit="1">1</button>
+        <button type="button" class="numpad-key" data-digit="2">2</button>
+        <button type="button" class="numpad-key" data-digit="3">3</button>
+        <button type="button" class="numpad-key key-sub" onclick="clearPin()">ล้าง</button>
+        <button type="button" class="numpad-key" data-digit="0">0</button>
+        <button type="button" class="numpad-key key-del" onclick="backspacePin()">⌫</button>
+      </div>
+
+      <div class="pin-footer">
+        <button type="button" class="btn-cancel-pin" onclick="closePinModal()">ยกเลิก</button>
+        <button type="button" class="btn-confirm-del" id="submitDeleteBtn" onclick="submitDelete()">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ACCESS GATE -->
+  <div id="accessGate">
+    <div class="gate-box">
+      <div class="gate-icon">🔒</div>
+      <h2>ผลการสอบ</h2>
+      <p>กรอก PIN เพื่อเข้าดูข้อมูล</p>
+      <div class="gate-display">
+        <div class="gate-dots" id="gateDots"></div>
+        <span class="gate-len" id="gateLen">0 หลัก</span>
+      </div>
+      <div class="gate-error" id="gateError"></div>
+      <div class="gate-numpad">
+        <button type="button" class="gate-key" data-g="7">7</button>
+        <button type="button" class="gate-key" data-g="8">8</button>
+        <button type="button" class="gate-key" data-g="9">9</button>
+        <button type="button" class="gate-key" data-g="4">4</button>
+        <button type="button" class="gate-key" data-g="5">5</button>
+        <button type="button" class="gate-key" data-g="6">6</button>
+        <button type="button" class="gate-key" data-g="1">1</button>
+        <button type="button" class="gate-key" data-g="2">2</button>
+        <button type="button" class="gate-key" data-g="3">3</button>
+        <button type="button" class="gate-key key-clear" onclick="gateClear()">ล้าง</button>
+        <button type="button" class="gate-key" data-g="0">0</button>
+        <button type="button" class="gate-key key-del" onclick="gateDel()">⌫</button>
+      </div>
+      <button type="button" class="gate-submit" id="gateSubmitBtn" onclick="gateSubmit()">เข้าสู่ระบบ →</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKEDxlqaJI-wZOAVqWjHNy-nqeRcJ59KbKputzYB8KBAHMr-J_tPqMO2XaCyB40-s/exec";
+
+    // ตรงกับหัวตารางแท็บ attempts ใน Google Sheets และ doGet ของ Apps Script
+    const COL = {
+      id: "attempt_id",
+      date: "submitted_at",
+      name: "student_name",
+      subject: "subject",
+      score: "score",
+      total: "max_score",
+      percent: "percent"
+    };
+
+    let allRows = [];
+    let pendingTarget = null;
+    let pinBuffer = "";
+    let showPinDigits = false;
+    let isDeleting = false;
+
+    let gatePin = "";
+    let isVerifyingGate = false;
+
+    function escapeHtml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function loadResults() {
+      const tbody = document.getElementById("resultsBody");
+      tbody.innerHTML = '<tr><td colspan="6" class="status">กำลังโหลดข้อมูล...</td></tr>';
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        if (!res.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+        allRows = await res.json();
+
+        populateSubjectFilter();
+        renderTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" class="status" style="color:#fda4af;">
+          เกิดข้อผิดพลาดในการโหลดข้อมูล (${escapeHtml(err.message)})<br>
+          กรุณาตรวจสอบ SCRIPT_URL และสิทธิ์การ Deploy (Anyone)
+        </td></tr>`;
+      }
+    }
+
+    function populateSubjectFilter() {
+      const select = document.getElementById("subjectFilter");
+      const current = select.value;
+      const subjects = [...new Set(allRows.map(r => r[COL.subject]).filter(Boolean))];
+      select.innerHTML = '<option value="">ทุกวิชา</option>' +
+        subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      select.value = current;
+    }
+
+    function formatDate(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (isNaN(d)) return escapeHtml(val);
+      return d.toLocaleString("th-TH", {
+        day: "2-digit", month: "short", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function getRowPercent(row) {
+      const p = Number(row[COL.percent]);
+      if (!isNaN(p) && row[COL.percent] !== "" && row[COL.percent] !== null) return p;
+      const s = Number(row[COL.score]);
+      const t = Number(row[COL.total]);
+      return (!isNaN(s) && !isNaN(t) && t > 0) ? (s / t) * 100 : null;
+    }
+
+    function renderTable() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const subject = document.getElementById("subjectFilter").value;
+
+      const filtered = allRows.filter(row => {
+        const matchName = String(row[COL.name] || "").toLowerCase().includes(keyword);
+        const matchSubject = !subject || String(row[COL.subject] || "") === subject;
+        return matchName && matchSubject;
+      });
+
+      document.getElementById("statCount").textContent = filtered.length;
+      const percents = filtered.map(getRowPercent).filter(p => p !== null);
+
+      document.getElementById("statAvg").textContent = percents.length
+        ? (percents.reduce((a, b) => a + b, 0) / percents.length).toFixed(1) + "%"
+        : "-";
+      document.getElementById("statMax").textContent = percents.length
+        ? Math.max(...percents).toFixed(1) + "%"
+        : "-";
+
+      document.getElementById("resultCount").textContent =
+        allRows.length ? `แสดง ${filtered.length} จาก ${allRows.length} รายการ` : "";
+
+      const tbody = document.getElementById("resultsBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="status">ไม่พบข้อมูลผลการสอบ</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => {
+        const id = String(row[COL.id] || "").trim();
+        const name = String(row[COL.name] || "-");
+        const s = Number(row[COL.score]);
+        const t = Number(row[COL.total]);
+        const pct = getRowPercent(row);
+        const badgeClass = pct === null ? "" : (pct >= 80 ? "badge-good" : (pct >= 50 ? "badge-warn" : "badge-bad"));
+        const pctText = pct === null ? "-" : `<span class="badge ${badgeClass}">${pct.toFixed(0)}%</span>`;
+        const delBtn = id
+          ? `<button type="button" class="btn btn-del" onclick="openPinModal('${escapeHtml(id)}', '${escapeHtml(name)}')">🗑 ลบ</button>`
+          : `<button type="button" class="btn btn-del" disabled title="ไม่มี attempt_id">🗑 ลบ</button>`;
+
+        return `
+          <tr>
+            <td>${formatDate(row[COL.date])}</td>
+            <td><span class="name">${escapeHtml(name)}</span></td>
+            <td><span class="subject-chip">${escapeHtml(row[COL.subject] || "-")}</span></td>
+            <td><span class="score">${isNaN(s) ? "-" : s} / ${isNaN(t) ? "-" : t}</span></td>
+            <td>${pctText}</td>
+            <td>${delBtn}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* ---- ACCESS GATE (Apps Script verify_pin) ---- */
+    function gateRender() {
+      const dots = document.getElementById("gateDots");
+      const len  = document.getElementById("gateLen");
+      dots.innerHTML = "";
+      const count = Math.max(4, gatePin.length);
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement("div");
+        d.className = "gate-dot" + (i < gatePin.length ? "" : " empty");
+        dots.appendChild(d);
+      }
+      len.textContent = gatePin.length + " หลัก";
+    }
+
+    function gateClear() {
+      if (isVerifyingGate) return;
+      gatePin = "";
+      document.getElementById("gateError").textContent = "";
+      gateRender();
+    }
+
+    function gateDel() {
+      if (isVerifyingGate) return;
+      gatePin = gatePin.slice(0, -1);
+      document.getElementById("gateError").textContent = "";
+      gateRender();
+    }
+
+    document.querySelectorAll(".gate-key[data-g]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isVerifyingGate || gatePin.length >= 20) return;
+        gatePin += btn.dataset.g;
+        document.getElementById("gateError").textContent = "";
+        gateRender();
+      });
+    });
+
+    async function gateSubmit() {
+      if (isVerifyingGate) return;
+      if (!gatePin) {
+        document.getElementById("gateError").textContent = "กรอก PIN ก่อนครับ";
+        return;
+      }
+
+      const btn = document.getElementById("gateSubmitBtn");
+      isVerifyingGate = true;
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบ...";
+      document.getElementById("gateError").textContent = "";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verify_pin", pin: gatePin })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "PIN ไม่ถูกต้อง");
+        }
+
+        sessionStorage.setItem("results_auth", "1");
+        document.getElementById("accessGate").classList.add("hidden");
+        loadResults();
+      } catch (err) {
+        document.getElementById("gateError").textContent = err.message || "PIN ไม่ถูกต้อง";
+        gatePin = "";
+        gateRender();
+        const box = document.querySelector(".gate-box");
+        box.style.animation = "none";
+        void box.offsetHeight;
+        box.style.animation = "shake 0.4s ease";
+      } finally {
+        isVerifyingGate = false;
+        btn.disabled = false;
+        btn.textContent = "เข้าสู่ระบบ →";
+      }
+    }
+
+    function lockResults() {
+      sessionStorage.removeItem("results_auth");
+      gatePin = "";
+      document.getElementById("gateError").textContent = "";
+      gateRender();
+      document.getElementById("accessGate").classList.remove("hidden");
+    }
+
+    /* ---- Number Pad PIN logic (Delete) ---- */
+    function openPinModal(attemptId, studentName) {
+      pendingTarget = { attemptId, studentName };
+      pinBuffer = "";
+      showPinDigits = false;
+      document.getElementById("pinEyeBtn").textContent = "แสดง";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinSubtitle").textContent = `ลบรายการของ "${studentName}" (ทั้ง attempts และ answers)`;
+      updatePinDisplay();
+      document.getElementById("pinModal").classList.add("open");
+    }
+
+    function closePinModal() {
+      if (isDeleting) return;
+      pendingTarget = null;
+      pinBuffer = "";
+      document.getElementById("pinModal").classList.remove("open");
+    }
+
+    function appendPin(digit) {
+      if (isDeleting || pinBuffer.length >= 20) return;
+      pinBuffer += String(digit);
+      document.getElementById("pinError").textContent = "";
+      updatePinDisplay();
+    }
+
+    function backspacePin() {
+      if (isDeleting) return;
+      pinBuffer = pinBuffer.slice(0, -1);
+      document.getElementById("pinError").textContent = "";
+      updatePinDisplay();
+    }
+
+    function clearPin() {
+      if (isDeleting) return;
+      pinBuffer = "";
+      document.getElementById("pinError").textContent = "";
+      updatePinDisplay();
+    }
+
+    function togglePinVisibility() {
+      showPinDigits = !showPinDigits;
+      document.getElementById("pinEyeBtn").textContent = showPinDigits ? "ซ่อน" : "แสดง";
+      updatePinDisplay();
+    }
+
+    function updatePinDisplay() {
+      const dotsEl = document.getElementById("pinDots");
+      const lenEl = document.getElementById("pinLenText");
+
+      if (!pinBuffer.length) {
+        dotsEl.innerHTML = '<span style="color:#64748b;font-size:0.86rem;">กดปุ่มตัวเลขด้านล่าง...</span>';
+      } else if (showPinDigits) {
+        dotsEl.innerHTML = `<span style="font-weight:800;letter-spacing:0.18em;color:#fff;font-size:1.05rem;">${escapeHtml(pinBuffer)}</span>`;
+      } else {
+        dotsEl.innerHTML = Array.from(pinBuffer).map(() => '<span class="pin-dot"></span>').join("");
+      }
+      lenEl.textContent = `${pinBuffer.length} หลัก`;
+    }
+
+    function shakePinCard() {
+      const card = document.getElementById("pinCard");
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+
+    async function submitDelete() {
+      if (!pendingTarget || isDeleting) return;
+      if (!pinBuffer) {
+        document.getElementById("pinError").textContent = "กรุณากรอก PIN ก่อนยืนยัน";
+        shakePinCard();
+        return;
+      }
+
+      isDeleting = true;
+      const submitBtn = document.getElementById("submitDeleteBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังลบ...";
+      document.getElementById("pinError").textContent = "";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "delete",
+            attempt_id: pendingTarget.attemptId,
+            pin: pinBuffer
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "ลบไม่สำเร็จ");
+        }
+
+        const removedId = pendingTarget.attemptId;
+        allRows = allRows.filter(r => String(r[COL.id] || "").trim() !== removedId);
+        populateSubjectFilter();
+        renderTable();
+        isDeleting = false;
+        closePinModal();
+        showToast("ลบผลการสอบเรียบร้อยแล้ว");
+      } catch (err) {
+        document.getElementById("pinError").textContent = err.message;
+        shakePinCard();
+        pinBuffer = "";
+        updatePinDisplay();
+      } finally {
+        isDeleting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ยืนยันลบ";
+      }
+    }
+
+    document.querySelectorAll("#numpad [data-digit]").forEach(btn => {
+      btn.addEventListener("click", () => appendPin(btn.dataset.digit));
+    });
+
+    document.getElementById("pinModal").addEventListener("click", e => {
+      if (e.target.id === "pinModal") closePinModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      const gate = document.getElementById("accessGate");
+      if (!gate.classList.contains("hidden")) {
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          if (!isVerifyingGate && gatePin.length < 20) {
+            gatePin += e.key;
+            document.getElementById("gateError").textContent = "";
+            gateRender();
+          }
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          gateDel();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          gateSubmit();
+        }
+        return;
+      }
+
+      if (!document.getElementById("pinModal").classList.contains("open")) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        appendPin(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        backspacePin();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closePinModal();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitDelete();
+      }
+    });
+
+    const shakeStyle = document.createElement("style");
+    shakeStyle.textContent = "@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}";
+    document.head.appendChild(shakeStyle);
+
+    gateRender();
+    if (sessionStorage.getItem("results_auth") === "1") {
+      document.getElementById("accessGate").classList.add("hidden");
+      loadResults();
+    }
+  </script>
+
+  <canvas id="particles"></canvas>
+  <div class="orb orb-blue"></div>
+  <div class="orb orb-green"></div>
+  <div class="orb orb-red"></div>
+  <script>
+    const canvas=document.getElementById('particles');
+    const ctx=canvas.getContext('2d');
+    const COLORS=['rgba(96,165,250,','rgba(52,211,153,','rgba(251,113,133,','rgba(255,255,255,'];
+    let W,H,pts=[];
+    function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+    function rand(a,b){return Math.random()*(b-a)+a;}
+    function initParticles(){pts=[];const count=Math.floor(W*H/14000);for(let i=0;i<count;i++){pts.push({x:rand(0,W),y:rand(0,H),r:rand(1,2.4),vx:rand(-0.18,0.18),vy:rand(-0.22,-0.08),color:COLORS[Math.floor(Math.random()*COLORS.length)],alpha:rand(0.3,0.8),pulse:rand(0,Math.PI*2),pulseSpeed:rand(0.008,0.02)});}}
+    function draw(){ctx.clearRect(0,0,W,H);for(const p of pts){p.pulse+=p.pulseSpeed;const a=p.alpha*(0.6+0.4*Math.sin(p.pulse));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.color+a+')';ctx.fill();p.x+=p.vx;p.y+=p.vy;if(p.y<-4){p.y=H+4;p.x=rand(0,W);}if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;}requestAnimationFrame(draw);}
+    window.addEventListener('resize',()=>{resize();initParticles();});
+    resize();initParticles();draw();
+  </script>
+</body>
+</html>
