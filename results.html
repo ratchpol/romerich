@@ -162,6 +162,18 @@
       background: rgba(255,255,255,0.14);
       color: #fff;
     }
+    .btn-info {
+      background: rgba(37,99,235,0.18);
+      border: 1px solid rgba(96,165,250,0.35);
+      color: #93c5fd;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+    .btn-info:hover:not(:disabled) {
+      background: rgba(37,99,235,0.34);
+      border-color: rgba(96,165,250,0.65);
+      color: #fff;
+    }
     .btn-del {
       background: rgba(225,29,72,0.16);
       border: 1px solid rgba(251,113,133,0.35);
@@ -174,6 +186,7 @@
       border-color: rgba(251,113,133,0.65);
       color: #fff;
     }
+    .row-actions { display: inline-flex; gap: 6px; flex-wrap: nowrap; }
 
     /* ---- layout ---- */
     main { flex: 1; position: relative; z-index: 1; padding: 26px 0 48px; }
@@ -264,7 +277,7 @@
       overflow: hidden;
     }
     .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; }
     th, td {
       padding: 13px 16px;
       text-align: left;
@@ -419,7 +432,7 @@
 
     .status { text-align: center; padding: 36px 16px; color: #94a3b8; }
 
-    /* ---- PIN NumPad Modal ---- */
+    /* ---- Modals ---- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -432,6 +445,67 @@
       z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
+
+    .detail-modal {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.97), rgba(15, 23, 42, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.18s ease-out;
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .detail-head h3 { font-size: 1.18rem; font-weight: 800; color: #fff; }
+    .detail-head p { font-size: 0.86rem; color: #94a3b8; margin-top: 2px; }
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .meta-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .meta-box .k { font-size: 0.78rem; color: #94a3b8; }
+    .meta-box .v { font-size: 0.98rem; font-weight: 700; color: #fff; margin-top: 2px; }
+    .chapter-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .chapter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chapter-pill {
+      background: rgba(37,99,235,0.18);
+      border: 1px solid rgba(96,165,250,0.32);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .chapter-empty {
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 10px 0;
+    }
+    .detail-footer { display: flex; justify-content: flex-end; }
 
     .pin-modal {
       width: 100%;
@@ -447,9 +521,7 @@
       from { opacity: 0; transform: translateY(10px) scale(0.97); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .pin-modal.shake {
-      animation: shakeX 0.32s ease;
-    }
+    .pin-modal.shake { animation: shakeX 0.32s ease; }
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -458,21 +530,9 @@
       80% { transform: translateX(6px); }
     }
 
-    .pin-header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .pin-header h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .pin-header p {
-      font-size: 0.86rem;
-      color: #94a3b8;
-      line-height: 1.45;
-    }
+    .pin-header { text-align: center; margin-bottom: 16px; }
+    .pin-header h3 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .pin-header p { font-size: 0.86rem; color: #94a3b8; line-height: 1.45; }
 
     .pin-display {
       display: flex;
@@ -555,10 +615,7 @@
       transform: scale(0.94);
       background: rgba(96, 165, 250, 0.28);
     }
-    .numpad-key.key-sub {
-      font-size: 0.92rem;
-      color: #94a3b8;
-    }
+    .numpad-key.key-sub { font-size: 0.92rem; color: #94a3b8; }
     .numpad-key.key-del {
       font-size: 1rem;
       color: #fda4af;
@@ -566,11 +623,7 @@
       border-color: rgba(251, 113, 133, 0.25);
     }
 
-    .pin-footer {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
-    }
+    .pin-footer { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
     .btn-confirm-del {
       background: linear-gradient(135deg, #e11d48, #be123c);
       border: 1px solid rgba(251, 113, 133, 0.45);
@@ -696,6 +749,34 @@
     Romerich • <a href="index.html">กลับหน้าหลักคลังข้อสอบ</a>
   </footer>
 
+  <!-- Detail Modal (Chapters) -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-modal">
+      <div class="detail-head">
+        <div>
+          <h3 id="detailTitle">📖 รายละเอียดการสอบ</h3>
+          <p id="detailSubtitle">-</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div class="detail-meta">
+        <div class="meta-box">
+          <div class="k">วิชา / ระดับชั้น</div>
+          <div class="v" id="detailSubject">-</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">คะแนนที่ได้</div>
+          <div class="v" id="detailScore">-</div>
+        </div>
+      </div>
+      <div class="chapter-label">บทเรียนที่สอบ</div>
+      <div class="chapter-list" id="detailChapters"></div>
+      <div class="detail-footer">
+        <button type="button" class="btn" onclick="closeDetailModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PIN Number Pad Modal (Delete) -->
   <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
     <div class="pin-modal" id="pinCard">
@@ -772,7 +853,9 @@
       id: "attempt_id",
       date: "submitted_at",
       name: "student_name",
+      grade: "grade",
       subject: "subject",
+      chapters: "selected_chapters",
       score: "score",
       total: "max_score",
       percent: "percent"
@@ -879,7 +962,7 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(row => {
+      tbody.innerHTML = filtered.map((row, idx) => {
         const id = String(row[COL.id] || "").trim();
         const name = String(row[COL.name] || "-");
         const s = Number(row[COL.score]);
@@ -891,6 +974,7 @@
           ? `<button type="button" class="btn btn-del" onclick="openPinModal('${escapeHtml(id)}', '${escapeHtml(name)}')">🗑 ลบ</button>`
           : `<button type="button" class="btn btn-del" disabled title="ไม่มี attempt_id">🗑 ลบ</button>`;
 
+        const rowIndex = allRows.indexOf(row);
         return `
           <tr>
             <td>${formatDate(row[COL.date])}</td>
@@ -898,10 +982,55 @@
             <td><span class="subject-chip">${escapeHtml(row[COL.subject] || "-")}</span></td>
             <td><span class="score">${isNaN(s) ? "-" : s} / ${isNaN(t) ? "-" : t}</span></td>
             <td>${pctText}</td>
-            <td>${delBtn}</td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-info" onclick="openDetailModal(${rowIndex >= 0 ? rowIndex : idx})">📖 บทเรียน</button>
+                ${delBtn}
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
+    }
+
+    /* ---- Detail Modal (Chapters) ---- */
+    function openDetailModal(rowIndex) {
+      const row = allRows[rowIndex];
+      if (!row) return;
+
+      const name = String(row[COL.name] || "-");
+      const grade = String(row[COL.grade] || "").trim();
+      const subject = String(row[COL.subject] || "-");
+      const score = Number(row[COL.score]);
+      const total = Number(row[COL.total]);
+      const pct = getRowPercent(row);
+
+      document.getElementById("detailTitle").textContent = `📖 ${name}`;
+      document.getElementById("detailSubtitle").textContent = `ส่งเมื่อ ${formatDate(row[COL.date])}`;
+      document.getElementById("detailSubject").textContent = grade ? `${subject} (${grade})` : subject;
+      document.getElementById("detailScore").textContent =
+        `${isNaN(score) ? "-" : score} / ${isNaN(total) ? "-" : total}` + (pct === null ? "" : ` (${pct.toFixed(0)}%)`);
+
+      const rawChapters = row[COL.chapters];
+      const list = Array.isArray(rawChapters)
+        ? rawChapters.map(x => String(x).trim()).filter(Boolean)
+        : String(rawChapters || "")
+            .split(/[,،\n]+/)
+            .map(x => x.trim())
+            .filter(Boolean);
+
+      const chaptersEl = document.getElementById("detailChapters");
+      if (list.length === 0) {
+        chaptersEl.innerHTML = '<div class="chapter-empty">ไม่ได้ระบุบทเรียนที่สอบในรายการนี้</div>';
+      } else {
+        chaptersEl.innerHTML = list.map(ch => `<span class="chapter-pill">${escapeHtml(ch)}</span>`).join("");
+      }
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
     }
 
     /* ---- ACCESS GATE (Apps Script verify_pin) ---- */
@@ -1110,6 +1239,10 @@
       btn.addEventListener("click", () => appendPin(btn.dataset.digit));
     });
 
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+
     document.getElementById("pinModal").addEventListener("click", e => {
       if (e.target.id === "pinModal") closePinModal();
     });
@@ -1130,6 +1263,14 @@
         } else if (e.key === "Enter") {
           e.preventDefault();
           gateSubmit();
+        }
+        return;
+      }
+
+      if (document.getElementById("detailModal").classList.contains("open")) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeDetailModal();
         }
         return;
       }
